@@ -26,8 +26,7 @@ def thumb(R, key):
     return (f'<picture><source type="image/avif" srcset="{R}photos/{key}-400.avif">'
             f'<img src="{R}photos/{key}-400.webp" alt="" width="400" height="320" loading="lazy" decoding="async"></picture>')
 
-# Eigene Seiten von Nico: öffnen im selben Fenster (Kompass-Familie und seine Homepage)
-FAMILY = ("vogelkompass.de", "waldtierkompass.de", "gartentierkompass.de", "meereskompass.de", "nicoschober.com")
+FAMILY = ("vogelkompass.de", "waldtierkompass.de", "gartentierkompass.de", "meereskompass.de")
 
 def ext_link(url, text, rel="noopener", cls="", mark=""):
     """Link-Regel (siehe README, „Redaktionsregeln“): fremde Seiten öffnen ein neues Fenster mit Hinweis für Screenreader,
