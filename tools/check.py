@@ -68,7 +68,9 @@ for k in keys:
             problems.append(f"Foto fehlt: photos/{name}")
             continue
         avif = os.path.join(ROOT, "photos", name[:-5] + ".avif")
-        if not os.path.exists(avif) or os.path.getmtime(avif) < os.path.getmtime(os.path.join(ROOT, "photos", name)):
+        # Zeitstempel nur lokal vergleichen: nach einem Git-Checkout (GitHub Actions, CI=true) sind sie zufällig
+        veraltet = not os.environ.get("CI") and os.path.getmtime(avif) < os.path.getmtime(os.path.join(ROOT, "photos", name)) if os.path.exists(avif) else False
+        if not os.path.exists(avif) or veraltet:
             problems.append(f"AVIF fehlt oder ist veraltet: photos/{name[:-5]}.avif (node tools/make_avif.mjs)")
 
 # Vogelrufe: jeder Seevogel hat Beschreibung und Aufnahme
