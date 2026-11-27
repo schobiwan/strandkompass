@@ -687,3 +687,7 @@ section.block>.wrap>:last-child,section.block>.wrap>:last-child>:last-child{marg
 .hp-photo img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow)}
 .hp-photo figcaption{margin-top:6px;font-size:.78rem;color:var(--muted)}
 .hp-photo figcaption a{color:inherit}
+
+/* „Nicht verwechseln“-Kasten: Bild und Name sind klickbar */
+.alike .alike-img{display:block;border-radius:6px;overflow:hidden}
+.alike h2 a{font-weight:inherit}
