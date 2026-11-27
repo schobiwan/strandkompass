@@ -36,7 +36,7 @@ def build_species(s):
         other = p["b"] if p["a"] == k else p["a"]
         okey = photo_key(other)
         alike = (f'<section class="alike" aria-labelledby="h-alike"> {img(R, okey, name_of(other))} <div> <h2 id="h-alike">Nicht verwechseln mit {esc(mit_artikel(other, "dat"))}</h2> '
-                 f'<p>{esc(p["short"])}</p> <p><a href="{R}unterscheiden/{p["k"]}/index.html">{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}? Alle Unterschiede</a></p> </div> </section>')
+                 f'<p>{esc(p["short"])}</p> <p><a class="alike-main" href="{R}unterscheiden/{p["k"]}/index.html">{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}? Alle Unterschiede</a></p> </div> </section>')
     # Vertiefung (DEEP in data.py): eigener Titel, häufige Fragen, Quellen
     deep = DEEP.get(k, {})
     faq = ""
