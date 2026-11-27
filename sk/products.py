@@ -62,3 +62,25 @@ def adbanner(extra=""):
     return (f'<p class="adbanner"><b>Werbung</b> · Links mit <span aria-hidden="true">*</span><span class="sr-only">Sternchen</span> führen zu Amazon. '
             f'{AMAZON_NOTICE}, für dich ändert sich am Preis nichts.{(" " + extra) if extra else ""}</p>')
 ADLABEL = '<p class="adlabel">Werbung</p>'
+
+
+def gear_block(keys, title="Passende Ausrüstung", hid="h-gear"):
+    """Abschnitt mit Text-Werbelinks am Ende einer Seite: Kennzeichnung, kurze Liste, Hinweis."""
+    return (f'<section class="block adsec" aria-labelledby="{hid}"><div class="wrap">{ADLABEL}<h2 id="{hid}">{title}</h2>'
+            f'{gear_list(keys)}{ADNOTE}</div></section>')
+
+# Je Tiergruppe passende Ausrüstung (Seiten zu Gruppen, Vergleichen und Merkmalen)
+GROUP_GEAR = {"Seevögel": ("vogelbuch", "fernglas"), "Robben": ("fernglas", "vogelbuch"), "Wale & Delfine": ("fernglas", "vogelbuch"),
+              "Quallen": ("buch", "becherlupe"), "Krebse & Würmer": ("becherlupe", "kescher", "buch"),
+              "Strandfunde": ("uvlampe", "sammelbox", "buch")}
+
+def gear_for_group(grp):
+    return GROUP_GEAR.get(grp, ("buch", "sammelbox"))
+
+def gear_for_month(m):
+    """Je Jahreszeit: im Sommer Watt und Strandtag, sonst Vögel, Robben und Bernstein nach dem Sturm."""
+    if 5 <= m <= 9:
+        return ("wattschuhe", "becherlupe", "strandmuschel", "buch")
+    if m == 4:
+        return ("fernglas", "vogelbuch", "buch")
+    return ("fernglas", "vogelbuch", "uvlampe")

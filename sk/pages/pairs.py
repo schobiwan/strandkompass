@@ -4,6 +4,7 @@ import random
 from ..core import *
 from ..layout import *
 from ..components import *
+from ..products import gear_block, gear_for_group
 
 def pair_title(p):
     """Titel fürs Suchergebnis: lange Artnamen bekommen den kürzeren Zusatz, damit die Frage ganz zu lesen ist."""
@@ -18,7 +19,8 @@ def build_pairs():
            ("funde", "Quallen, Muscheln und andere Funde", lambda g: g not in ("Seevögel", "Robben", "Wale & Delfine"))]
     lists = "".join(f'<h2 class="h3 grp-h" id="{i}">{t}</h2><ul class="pairs">{"".join(pair_card(R, p, "h3") for p in PAIRS if f(grp(p)))}</ul>' for i, t, f in sec)
     body = (f'<section class="block page"> <div class="wrap"> <h1>Doppelgänger unterscheiden</h1> <p class="intro">An der Küste sieht sich vieles zum Verwechseln ähnlich: Möwen und Strandläufer, Seehund und Kegelrobbe, Schweinswal und Tümmler. Bei Quallen ist der Unterschied sogar wichtig, weil manche brennen. Diese Merkmale helfen dir.</p>'
-            f'{lists} </div> </section>')
+            f'{lists} </div> </section>'
+            + gear_block(("vogelbuch", "fernglas", "buch")))
     write("unterscheiden/index.html", page("unterscheiden/index.html", "Doppelgänger unterscheiden", "Silbermöwe oder Heringsmöwe, Seehund oder Kegelrobbe, Schweinswal oder Tümmler: Seevögel, Robben, Wale und Quallen sicher unterscheiden.", body, active="unterscheiden", crumbs=[("Doppelgänger", "")]))
     for p in PAIRS:
         R = "../../"
@@ -36,6 +38,6 @@ def build_pairs():
         gi = lambda q: GROUPS.index(BY[q["a"]]["grp"]) if q["a"] in BY and BY[q["a"]]["grp"] in GROUPS else len(GROUPS)
         rnd = random.Random(p["k"]); tie = {q["k"]: rnd.random() for q in others}
         rel = sorted(others, key=lambda q: (abs(gi(q) - gi(p)), tie[q["k"]]))[:3]
-        body = f'''<article class="wrap pairpage"> <h1>{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}?</h1> <p class="intro">{esc(p["short"])}</p> {tldr_box(p["tip"])} <div class="ph big"> {figs} </div> <section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"> <thead><tr><td></td><th scope="col">{esc(name_of(p["a"]))}</th><th scope="col">{esc(name_of(p["b"]))}</th></tr></thead> <tbody>{rows}</tbody> </table></div> <p class="actions"> {btns} </p> </section> {byline(R, f'{name_of(p["a"])} oder {name_of(p["b"])}')} <details class="fold related" open data-fold><summary><h2>Weitere Doppelgänger</h2></summary> <ul class="pairs three">{"".join(pair_card(R, q, "h3") for q in rel)}</ul> </details> </article>'''
+        body = f'''<article class="wrap pairpage"> <h1>{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}?</h1> <p class="intro">{esc(p["short"])}</p> {tldr_box(p["tip"])} <div class="ph big"> {figs} </div> <section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"> <thead><tr><td></td><th scope="col">{esc(name_of(p["a"]))}</th><th scope="col">{esc(name_of(p["b"]))}</th></tr></thead> <tbody>{rows}</tbody> </table></div> <p class="actions"> {btns} </p> </section> {byline(R, f'{name_of(p["a"])} oder {name_of(p["b"])}')} <details class="fold related" open data-fold><summary><h2>Weitere Doppelgänger</h2></summary> <ul class="pairs three">{"".join(pair_card(R, q, "h3") for q in rel)}</ul> </details> </article>''' + gear_block(gear_for_group(grp(p)))
         write(f"unterscheiden/{p['k']}/index.html", page(f"unterscheiden/{p['k']}/index.html", pair_title(p), p["short"], body, active="unterscheiden",
               crumbs=[("Doppelgänger", "unterscheiden/index.html"), (f"{name_of(p['a'])} oder {name_of(p['b'])}", "")]))

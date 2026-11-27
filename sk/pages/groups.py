@@ -6,6 +6,7 @@ from ..components import *
 from .looks import looks_for
 from data_gruppen import GROUP_INFO
 from .helfen import group_teaser
+from ..products import gear_block, gear_for_group
 
 
 def group_url(g, R=""):
@@ -43,7 +44,8 @@ def build_groups():
         body = (seabar(R) + f'<section class="block page"> <div class="wrap"> <h1>{esc(I["h1"])}</h1> {intro} {tags} '
                 f'<h2 class="sr-only">Die Arten im Überblick</h2><ul class="grid">{"".join(card(R, s, i) for i, s in enumerate(ss))}</ul> </div> </section>'
                 f'{burn}{group_teaser(R, g)}'
-                f'<section class="block"><div class="wrap"><div class="prose">{nord_only}{pp}{lk}{others}</div> {byline(R, g)} </div></section>')
+                f'<section class="block"><div class="wrap"><div class="prose">{nord_only}{pp}{lk}{others}</div> {byline(R, g)} </div></section>'
+                + gear_block(gear_for_group(g)))
         ld_list = ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": I["h1"], "description": I["desc"], "inLanguage": "de-DE",
                       "url": f"{DOMAIN}/arten/{gslug(g)}/", "isPartOf": {"@id": WEBSITE_ID}, "publisher": {"@id": ORG_ID},
                       "dateModified": CONTENT_UPDATED,
