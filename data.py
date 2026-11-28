@@ -1316,3 +1316,74 @@ DEEP.update({
   ],
  },
 })
+
+# Phase 3, zweite Runde (28. Nov. 2026): vier weitere dünne Artseiten mit häufigen Fragen und Quellen
+DEEP.update({
+ "strandschnecke": {
+  "updated": "2026-11-28",
+  "faq": [
+   ("Wie groß wird die Gemeine Strandschnecke?", "Meist sind die Gehäuse 1,5 bis 4 cm hoch, dickschalig und stumpf kegelförmig. Geschlechtsreif werden die Tiere nach Angaben von MarLIN bei einer Gehäusehöhe von 10 bis 12 mm. Sie leben mindestens vier Jahre."),
+   ("Wie unterscheide ich sie von anderen Strandschnecken?", "Die Kleine Strandschnecke (Littorina saxatilis) wird nur bis 1,7 cm groß und hat eine kleine Spitze. Die Gemeine Wattschnecke ist mit 3 bis 9 mm noch viel kleiner und sitzt zu Tausenden im Watt. Die Gewöhnliche Strandschnecke ist die größte und dickschaligste der Gruppe."),
+   ("Wo sitzen die verschiedenen Strandschnecken?", "Jede Art hat ihre Zone. Die Rauhe Strandschnecke lebt im Spritzwasserbereich und der oberen Gezeitenzone, die Flache Strandschnecke in der mittleren und unteren Gezeitenzone. Die Gewöhnliche Strandschnecke findest du auf Steinen, Buhnen und Muschelbänken."),
+   ("Was hat die Strandschnecke mit der Ostsee-Geschichte zu tun?", "Der NABU nennt sie ein Leitfossil der Ostsee. Das „Littorinameer“, das sich etwa 7000 v. Chr. im Bereich der heutigen Ostsee bildete, ist nach der Schneckenfamilie benannt."),
+   ("Wie vermehrt sie sich?", "Die Geschlechter sind getrennt, die Befruchtung erfolgt im Körper. Die Weibchen geben ihre Eikapseln direkt ins Meer ab, die Larven treiben mit der Strömung und verbreiten die Art. Fortpflanzung ist laut MarLIN das ganze Jahr über möglich."),
+  ],
+  "sources": [
+   ("NABU: Strandschnecken", "https://www.nabu.de/tiere-und-pflanzen/sonstige-arten/weichtiere/artenportaets/24559.html"),
+   ("NABU: Strandschnecken in Seegraswiesen", "https://www.nabu.de/natur-und-artenwissen/sonstige-tierarten/putzkolonne-fuer-seegraswiesen"),
+   ("MarLIN: Common periwinkle", "https://www.marlin.ac.uk/species/detail/1328"),
+   ("Schutzstation Wattenmeer: Strandschnecke", "https://www.schutzstation-wattenmeer.de/fileadmin/schutzstation/dokumente/wissen/Tier_des_Monates_pdf/Tier.Strandschnecke.pdf"),
+   ("Bestimmungshilfe Schnecken der Nordsee (PDF)", "https://hubbs.schule/sodix/proxy-file/13444/1"),
+  ],
+ },
+ "lungenqualle": {
+  "updated": "2026-11-28",
+  "faq": [
+   ("Ist die Lungenqualle gefährlich?", "Berührungen führen nach Angaben von Euronews häufig zu keinen oder nur leichten Beschwerden. Trotzdem gilt: nicht anfassen, auch angespülte Tiere nicht. Auf empfindlicher Haut kann sie jucken."),
+   ("Wie groß wird sie?", "Der Schirm kann bis zu 90 cm Durchmesser erreichen, damit gehört sie nach MarLIN zu den größten Quallen der britischen Gewässer. Typisch sind in der Nordsee 30 bis 60 cm. Sie ist weißlich oder bläulich und hat keine Randtentakel."),
+   ("Heißt sie Lungenqualle, Blumenkohlqualle oder Wurzelmundqualle?", "Alle drei Namen sind im Gebrauch. In der Nordsee lebt Rhizostoma octopus, auch Blumenkohlqualle oder Wurzelmundqualle genannt. Im Mittelmeer heißt die ähnliche Rhizostoma pulmo Lungenqualle, sie wird in Medien oft mit der Nordseeart verwechselt."),
+   ("Wann sieht man sie an der Küste?", "Wie alle Schirmquallen überwintert sie als kleiner Polyp am Meeresgrund. Im Frühjahr schnüren sich daraus junge Quallen ab, die im Sommer in die Nordsee driften und die Küsten nach Angaben der Schutzstation Wattenmeer von Juli bis Oktober erreichen."),
+   ("Gibt es sie auch in der Ostsee?", "Nach dem BeachExplorer kommt sie nicht in der eigentlichen Ostsee vor, sondern von den Britischen Inseln bis in die Nordsee und ins Kattegat. Sie mag Wärme und breitet sich in warmen Jahren im Wattenmeer aus."),
+  ],
+  "sources": [
+   ("MarLIN: Dustbin lid jellyfish", "https://marlin.ac.uk/species/detail/2330"),
+   ("BeachExplorer: Barrel jellyfish", "https://beachexplorer.org/en/species/rhizostoma-pulmo/description"),
+   ("Schutzstation Wattenmeer: Wurzelmundqualle", "https://www.schutzstation-wattenmeer.de/fileadmin/schutzstation/dokumente/wissen/Tier_des_Monates_pdf/Tier.Wurzelmundqualle.pdf"),
+   ("Euronews: Quallen in Deutschland", "https://de.euronews.com/2026/07/09/gefahrliche-quallen-deutschland-mittelmeer-ostsee-nordsee-baden"),
+   ("GBIF: Rhizostoma octopus", "https://gbif.org/species/10583426"),
+  ],
+ },
+ "seepocke": {
+  "updated": "2026-11-28",
+  "faq": [
+   ("Ist eine Seepocke eine Muschel oder ein Tier?", "Weder Muschel noch Schnecke: Seepocken gehören zu den Rankenfußkrebsen. Die scharfkantige weiße Kruste auf Steinen und Muschelschalen ist nach Angaben der Schutzstation Wattenmeer eine Krebskolonie."),
+   ("Wie viele Seepockenarten gibt es bei uns?", "Im Wattenmeer kommen vier Arten vor, in Deutschland insgesamt sechs. Die Gehäusewände bestehen je nach Art aus vier oder sechs Kalkplatten."),
+   ("Wo sitzen welche Seepocken?", "Auf Muschelbänken im Nordsylter Wattenmeer war Semibalanus balanoides die häufigste Art im Gezeitenbereich, die Kerbseepocke (Balanus crenatus) erreichte die höchsten Dichten unterhalb der Niedrigwasserlinie. Die Brackwasser-Seepocke lebt vor allem in salzärmerem Wasser."),
+   ("Überleben Seepocken kalte Winter?", "Manche Arten sind empfindlich. Die eingeschleppte Australische Seepocke ist frostempfindlich und stirbt in Eiswintern ab. Die Große Seepocke kommt in der südlichen Nordsee nur in tieferem Wasser vor, wo sie vor Frost geschützt ist."),
+   ("Warum sind Seepocken an Schiffen ein Problem?", "Seepocken besiedeln in großer Dichte jeden harten Untergrund, auch Bootsrümpfe, und lassen sich nur schwer wieder entfernen. Mit Schiffen werden sie zudem oft in neue Meeresgebiete verschleppt."),
+  ],
+  "sources": [
+   ("Schutzstation Wattenmeer: Die Seepocken", "https://www.schutzstation-wattenmeer.de/fileadmin/schutzstation/dokumente/wissen/Tier_des_Monates_pdf/Tier.Seepocken.pdf"),
+   ("Umweltbundesamt: Bewuchs-Atlas", "https://www.umweltbundesamt.de/sites/default/files/medien/421/dokumente/bewuchs-atlas_poster_alle_bewuchsorganismen.pdf"),
+   ("Alfred-Wegener-Institut: Muschelbänke im Nordsylter Wattenmeer", "https://epic2-clone.awi.de/26587/1/BerPolarforsch2002408.pdf"),
+   ("BeachExplorer: Große Seepocke", "https://beachexplorer.org/en/species/balanus-balanus/description"),
+  ],
+ },
+ "wattwurm": {
+  "updated": "2026-11-28",
+  "faq": [
+   ("Was sind die Sandwürstchen im Watt?", "Es ist der Kot des Wattwurms. Er frisst Sand, verdaut die darin lebenden Kleinstlebewesen und scheidet den gereinigten Sand als gekringelte Häufchen aus, die wie Spaghetti aussehen. Daneben liegt der Trichter, über den er Nachschub bekommt."),
+   ("Wie sieht der Wattwurm aus und wie lebt er?", "Er ist braun bis schwarz, fingerdick und bis zu etwa 30 cm lang. Rote Kiemenbüschel, ein ausstülpbarer Rüssel und ein dünneres Schwanzende machen ihn unverwechselbar. Er liegt meist ruhig in einer U-förmigen Röhre im Sand und kommt nur zum Koten rückwärts nach oben."),
+   ("Woher kommt der Name?", "Der Gattungsname Arenicola setzt sich aus lateinisch „arena“ (Sand, Strand) und „colere“ (bewohnen, graben) zusammen und bedeutet so viel wie Strandbewohner."),
+   ("Wo kommt er vor?", "Im Wattenmeer ist er überall landschaftsprägend, in der westlichen Ostsee reicht er bis Bornholm. Er ist heimisch und lebt vor allem im Sandwatt."),
+   ("Was passiert bei Hitze?", "Nach dem BeachExplorer stirbt der Wattwurm bei Temperaturen über 18 °C bald ab. Im Boden verborgen übersteht er die Sommerhitze, im Sommer können aber sterbende Würmer auf der Wattoberfläche auftauchen."),
+   ("Wo wachsen die jungen Wattwürmer auf?", "Nach Angaben der Schutzstation Wattenmeer siedeln sich die Jungtiere zuerst in schlickigen „Brutwatten“ an, wandern im nächsten Herbst in den Schlick von Miesmuschelbänken und ziehen im zweiten Sommer ins offene Watt um."),
+  ],
+  "sources": [
+   ("Schutzstation Wattenmeer: Der Wattwurm", "https://www.schutzstation-wattenmeer.de/fileadmin/schutzstation/dokumente/wissen/Tier_des_Monates_pdf/Tier.Wattwurm.pdf"),
+   ("BeachExplorer: Wattwurm, alte Röhre", "https://beachexplorer.org/en/species/arenicola-marina-tube/description"),
+   ("Tagesspiegel: Warum ist das Watt voller Löcher?", "https://www.tagesspiegel.de/gesundheit/warum-ist-das-watt-voller-locher-1132528.html"),
+   ("Krüger: Bau und Leben des Wattwurmes (Helgoländer wiss. Meeresunters. 1971)", "https://hmr.biomedcentral.com/counter/pdf/10.1007/BF01609460.pdf"),
+  ],
+ },
+})
