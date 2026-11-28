@@ -1282,3 +1282,37 @@ _ALIKE_NEU = {"austernfischer": "austernfischer-oder-saebelschnaebler", "saebels
 for _s in SPECIES:
     if not _s["alike"] and _s["k"] in _ALIKE_NEU:
         _s["alike"] = _ALIKE_NEU[_s["k"]]
+
+DEEP.update({
+ "meersalat": {
+  "updated": "2026-11-28",
+  "faq": [
+   ("Ist Meersalat eine Alge oder eine Pflanze?", "Eine Grünalge der Gattung Ulva. Sie ist nur zwei Zellschichten dick und wächst festsitzend oder frei schwimmend."),
+   ("Warum ist Meersalat schwer zu bestimmen?", "Die Gattung Ulva lässt sich nach dem Aussehen kaum auseinanderhalten. Eine Erbgutanalyse fand an den Küsten Schleswig-Holsteins 20 verschiedene genetische Einheiten, mindestens vier davon erst vor Kurzem eingeschleppt. Mit „Meersalat“ ist deshalb oft eine ganze Gruppe ähnlicher Arten gemeint."),
+   ("Was ist eine grüne Algenblüte?", "Gelangen viele Nährstoffe ins Wasser, vermehrt sich Meersalat massenhaft und bildet grüne Teppiche, besonders im flachen Wasser. Solche Massenentwicklungen gehen auf menschliche Einflüsse zurück."),
+   ("Sind verrottende Algenhaufen gefährlich?", "In großen, verrottenden Mengen können Gase entstehen, und es riecht stark. Halte dich von sehr großen Haufen fern und wühle nicht darin."),
+   ("Darf ich Meersalat essen?", "Am Strand gesammelt bitte nicht. Algen können Schadstoffe aus dem Wasser aufnehmen."),
+  ],
+  "sources": [
+   ("Steinhagen et al.: Ulva an den deutschen Küsten", "https://core.ac.uk/download/219615119.pdf"),
+   ("Dominguez & Loret: Ulva lactuca", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6627311/"),
+   ("Land Schleswig-Holstein: Algenfrüherkennung", "https://www.schleswig-holstein.de/DE/fachinhalte/M/meeresschutz/algenfrueherkennung"),
+  ],
+ },
+ "seegras": {
+  "updated": "2026-11-28",
+  "faq": [
+   ("Ist Seegras eine Alge?", "Nein. Seegräser sind Blütenpflanzen und wachsen in flachen Küstenregionen bis etwa zehn Meter Tiefe, solange genug Licht ankommt."),
+   ("Welche Seegrasarten gibt es in Deutschland?", "Zwei heimische Arten: das Zwergseegras, vor allem im Wattenmeer der Nordsee, und das Gewöhnliche Seegras (Zostera marina), das auch in der Ostsee Wiesen bildet."),
+   ("Wie geht es den Seegraswiesen?", "Schlecht. Im niedersächsischen Wattenmeer sank die kartierte Fläche von etwa 37,6 km² im Jahr 2013 auf rund 8,6 km² im Jahr 2019. In der Ostsee reicht das Seegras nach NABU-Angaben nur noch bis etwa 4 bis 6 Meter Tiefe, früher waren es bis zu 17 Meter. Als Ursachen gelten unter anderem zu viele Nährstoffe und grundberührende Fischerei."),
+   ("Wozu sind Seegraswiesen gut?", "Sie sind Kinderstube für Jungfische und Lebensraum für Garnelen, Schnecken und Muscheln. Wasservögel wie Schwäne fressen Seegras."),
+   ("Was ist mit dem Seegras am Strand?", "Angespültes Seegras gehört zum natürlichen Treibsel. Lass es liegen, denn darin leben viele kleine Tiere."),
+  ],
+  "sources": [
+   ("Spektrum: Renaturierung von Seegras", "https://www.spektrum.de/news/meereskunde-renaturierung-von-seegras/2205798"),
+   ("Uni Oldenburg: Projekt SeeUS", "https://uol.de/icbm/geooekologie/seeus"),
+   ("NABU: Steckbrief Seegraswiese", "https://www2014.nabu.de/imperia/md/content/nabude/meeresschutz/160609-nabu-steckbrief-seegraswiese.pdf"),
+   ("Land Schleswig-Holstein: Das Große Seegras", "https://umweltanwendungen.schleswig-holstein.de/Bestellsysteme/pdf/faltblatt/grosse_seegras_2020.pdf"),
+  ],
+ },
+})

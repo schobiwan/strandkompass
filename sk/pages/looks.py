@@ -40,8 +40,16 @@ def build_looks():
         pairs = [p for p in PAIRS if p["a"] in keys and p["b"] in keys]
         pp = ('<details class="fold mfold" open data-fold><summary><h2 class="mh2">Leicht zu verwechseln</h2></summary><ul class="mother">' + "".join(
               f'<li><a href="{R}unterscheiden/{p["k"]}/index.html">{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}?</a></li>' for p in pairs) + '</ul></details>') if pairs else ""
+        faq = m.get("faq", [])
+        faq_html = ""
+        if faq:
+            faq_html = ('<section class="life" aria-labelledby="h-faq"> <h2 class="mh2" id="h-faq">Häufige Fragen</h2> '
+                        + "".join(f'<details class="fold" open data-fold><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>' for q, a in faq)
+                        + (' <p class="mtip">Quellen: ' + ", ".join(ext_link(u, esc(n)) for n, u in m.get("sources", [])) + '</p>' if m.get("sources") else "")
+                        + ' </section>')
         body = (f'<section class="block page"> <div class="wrap"> <h1>{esc(m["h1"])}</h1> <p class="intro">{esc(m["intro"])}</p>'
                 f'<ul class="mlist">{"".join(mcard(R, k, w, i) for i, (k, w) in enumerate(m["items"]))}</ul> {pp}'
+                f'{faq_html}'
                 f'<p class="mtip">Nicht dabei? Auf der <a href="{R}index.html#arten">Startseite</a> kannst du nach mehreren Merkmalen zugleich suchen.</p>'
                 f'<h2 class="mh2">Weitere Merkmale</h2>{others_nav(R, m)} {byline(R, m["h1"])} </div> </section>'
                 + gear_block(gear_for_group(BY[m["items"][0][0]]["grp"])))
@@ -52,4 +60,4 @@ def build_looks():
         # Titelformel wie beim Vogelkompass (rankt dort am besten): „Vogel mit gelbem Bauch? 7 heimische Arten mit Fotos“
         title = f'{m["h1"]}? {len(m["items"])} Arten mit Fotos' if m["title"].endswith(": diese Arten passen") else m["title"]
         write(f'aussehen/{m["slug"]}/index.html', page(f'aussehen/{m["slug"]}/index.html', title, desc[:300], body, active="aussehen",
-              crumbs=[("Nach Aussehen", "aussehen/index.html"), (m["h1"], "")], seafilter=False, og=f'{m["items"][0][0]}.webp', extra_ld=ld_list))
+              crumbs=[("Nach Aussehen", "aussehen/index.html"), (m["h1"], "")], seafilter=False, og=f'{m["items"][0][0]}.webp', extra_ld=ld_list + (ld({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}) if faq else "")))

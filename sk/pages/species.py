@@ -27,9 +27,11 @@ def build_species(s):
     life = "".join(f'<details class="fold" open data-fold><summary><h3>{esc(a)}</h3></summary><p>{esc(b)}</p></details>' for a, b in s["life"] + DEEP.get(s["k"], {}).get("life", []))
     peak = [MONTHS[m-1] for m in s["h"]]
     pl = peak[0] if len(peak) == 1 else ", ".join(peak[:-1]) + " und " + peak[-1]
+    lk = [f'<a href="{R}strandjahr/{MSLUG[m-1]}/index.html">{MONTHS[m-1]}</a>' for m in s["h"]]
+    pl_links = lk[0] if len(lk) == 1 else ", ".join(lk[:-1]) + " und " + lk[-1]
     # Der Satz zur Jahreszeit (hl) steht schon in der Einleitung, hier nur die Monate
     yeartext = (f'{esc(mit_artikel(k).capitalize()[0] + mit_artikel(k)[1:])} ist {"das ganze Jahr über zu finden" if len(s["p"])==12 else "von " + mrange(s["p"]) + " zu finden"}. '
-                f'Am besten im {pl}. <a href="{R}strandjahr/index.html">Im Küstenjahr ansehen</a>')
+                f'Am besten im {pl_links}. <a href="{R}strandjahr/index.html">Im Küstenjahr ansehen</a>')
     alike = ""
     if s["alike"]:
         p = PAIRBY[s["alike"]]
