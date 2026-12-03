@@ -50,12 +50,15 @@ npm run perf            # Leistungsbudget (Lighthouse Handy), muss vor jedem Pus
 - Werbelinks (Amazon, GetYourGuide, Holidu): Produkt- oder Tourname als Text mit Sternchen, neues Fenster, `rel="sponsored nofollow noopener"`, Werbehinweis auf der Seite. Über `ad_link()` bzw. `trip_ad()`.
 - Bild- und Tonnachweise: Urheber verlinkt auf die Commons-Seite, Lizenzkürzel auf den Lizenztext, beides wie fremde Seiten.
 
-**Aussehen** (Abschnitt „Linktypen“ am Ende von `src/css/extra.css`)
-1. Textlink in Absätzen, Listen und Tabellen: Priel-Blau, dünn unterstrichen, normale Schriftstärke; beim Überfahren dunkelrot und dicker unterstrichen.
-2. Leiser Link (Bildnachweise, Stand-Zeile, Fußzeile): Textfarbe, unterstrichen.
-3. Pille (Mehr erfahren, Inhaltsverzeichnis, Nach Aussehen): überall gleiche Form, Größe und Fläche; fremde Seiten mit ↗.
-4. Schaltfläche (`.btn`, `.btn.ghost`): Hauptweg einer Seite.
-5. Karte (Arten, Doppelgänger, Weiter entdecken): die ganze Fläche ist der Link.
+**Aussehen** (Abschnitt „Linktypen“ am Ende von `src/css/extra.css`; Prüfung: `npm run test:links`)
+1. Textlink in Absätzen, Listen, Tabellen und Überschriften: Priel-Blau, 1 px unterstrichen, normale Schriftstärke (in Überschriften die der Überschrift); fremde Seiten und Werbelinks mit ↗; „Unterschiede ansehen“ mit →. Beim Überfahren und im Fokus dunkelrot (`--rust-text`) und 2 px unterstrichen.
+2. Leiser Link (Brotkrumen, Fußzeile, Stand-Zeile, Quellen, Bildnachweise): gedämpfte oder geerbte Textfarbe, fein unterstrichen, kein ↗; beim Überfahren dunkelrot.
+3. Pille (Mehr erfahren, Inhaltsverzeichnis, Nach Aussehen): überall gleiche Form, Größe (40 px) und Fläche; fremde Seiten mit ↗.
+4. Schaltfläche (`.btn`, `.btn.ghost`, 44 px): Hauptweg einer Seite; fremde Seiten mit ↗.
+5. Karte (Arten, Meere, Monate, Doppelgänger, Weiter entdecken, Blättern): die ganze Fläche ist der Link. Beim Überfahren und im Fokus wird der Titel dunkelrot und unterstrichen; Karten mit Schatten heben sich zusätzlich (nicht bei reduzierter Bewegung).
+- Ausnahme Kalender (Monatsbuchstaben und Artnamen in `table.cal`): jede Zelle ist ein Link, die Unterstreichung erscheint erst beim Überfahren.
+- Rost steht bei Text immer als `--rust-text` (erfüllt AA), `--rust` nur für Rahmen und Linien. Der Fokus ist überall eine 3-px-Linie mit Abstand.
+- Neue Links einer der fünf Arten zuordnen; ein neuer Stil lässt `npm run test:links` scheitern.
 
 ## Neue Fotos
 

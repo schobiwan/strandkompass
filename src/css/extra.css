@@ -88,7 +88,7 @@ body:before{background:var(--hdr-bg)}
 .s6-photo{display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 26px 60px color-mix(in srgb,var(--heading) 22%,transparent);transform:rotate(1.2deg)}
 .s6-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
 .s6-link:hover img{transform:scale(1.035)}
-.s6-link:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
 .s6-label{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:-44px 0 0 -22px;width:min(80%,360px);padding:13px 16px 15px;background:var(--surface);border-radius:12px;border-top:5px solid var(--rust);box-shadow:0 14px 34px color-mix(in srgb,var(--heading) 16%,transparent);transform:rotate(-1.4deg)}
 .spot-tag{color:var(--rust-text);font:700 .76rem var(--body);letter-spacing:.06em;text-transform:uppercase}
 .s6-label b{font:600 clamp(1.35rem,2vw,1.7rem)/1.1 var(--display);color:var(--heading)}
@@ -122,8 +122,8 @@ body:before{background:var(--hdr-bg)}
 .grp-h{margin:34px 0 14px;color:var(--heading);font-size:1.5rem}
 .grp-h:first-of-type{margin-top:28px}
 .cred{position:relative;z-index:3;display:block;font-size:.7rem;line-height:1.4;color:var(--muted)}
-.cred a,.spot-cred a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:2px}
-.cred a:hover,.spot-cred a:hover{text-decoration-color:currentColor}
+
+
 .bird .cred{padding:6px 16px 0}
 figcaption small a,.sp-photo figcaption a{position:relative;z-index:3;color:inherit;text-underline-offset:2px}
 .acts{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:4px;pointer-events:none}
@@ -195,7 +195,7 @@ html[data-sea=ost] [data-sea-only=nord]{display:none!important}
 .cb-sec{margin-left:6px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
 .cb-call{margin:3px 0 0;font-size:.98rem;line-height:1.45;color:var(--fg)}
 .cb-cred{display:block;margin-top:5px;font-size:.7rem;color:var(--muted)}
-.cb-cred a{color:inherit;text-underline-offset:2px}
+
 
 /* ---------- Doppelgänger ---------- */
 .pair figure img,.ph.big img,.alike img{background:color-mix(in srgb,var(--moss) 12%,var(--surface))}
@@ -256,7 +256,7 @@ html[data-sea=ost] [data-sea-only=nord]{display:none!important}
 
 /* ---------- Textseiten und Links im Text ---------- */
 .prose a,.intro a,.text a,.yeartext a,.seabar-more,.alike a,.footnote a{color:var(--priel)}
-.prose a:hover,.intro a:hover,.yeartext a:hover{color:var(--rust)}
+
 section.block .prose h1,.page .prose h1{font-size:clamp(1.75rem,3vw,2.2rem);margin-bottom:10px}
 section.block .prose h2,.prose h2{font:600 1.2rem/1.3 var(--display);letter-spacing:0;color:var(--heading);margin:30px 0 6px}
 section.block .prose h2:first-child{margin-top:0}
@@ -367,10 +367,10 @@ section.block .prose h2:first-child{margin-top:0}
 .seabtn[aria-pressed=true]:hover{background:color-mix(in srgb,var(--heading) 85%,#000)}
 .seabtn:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--forest) 8%,transparent)}
 .monthlinks a:hover{background:color-mix(in srgb,var(--forest) 6%,var(--surface));border-color:var(--forest)}
-.pair-link:hover,.bird h3 a:hover,.birdtiles li>a:hover b{color:var(--rust-text)}
+.pair-link:hover,.bird h3 a:hover{color:var(--rust-text)}
 /* Textlinks: Unterstrich und Farbe wechseln */
 footer a:hover,.seabar-more:hover,.steps a:hover,.explore.tips span a:hover,table a:hover,figcaption a:hover,.cb-cred a:hover,.sp-photo figcaption a:hover,.crumbs a:hover{color:var(--rust-text);text-decoration-color:currentColor;text-decoration-line:underline}
-.seabar-more{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:2px}
+
 .fold>summary:hover{color:var(--rust-text)}
 @media(min-width:761px){.fold>summary:hover{color:inherit}}
 .steps a:hover,.explore.tips span a:hover,.prose a:hover,.intro a:hover,.yeartext a:hover{text-decoration-thickness:2px}
@@ -483,7 +483,7 @@ main .grp-h:first-of-type{margin-top:28px}
 .pager b{font-family:var(--display);font-size:1.1rem;color:var(--heading)}
 .pager a[rel=prev] b::before{content:"← " / ""}
 .pager a[rel=next] b::after{content:" →" / ""}
-.pager a:hover b,.pager a:focus-visible b{color:var(--rust);text-decoration:underline;text-underline-offset:3px}
+
 .pager.small{margin-top:22px}
 .pager.small b{font-size:1rem}
 
@@ -499,9 +499,9 @@ main .grp-h:first-of-type{margin-top:28px}
 .mcard .mname{font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--heading);padding-inline:14px}
 .mcard .mwhy{padding-inline:14px}
 .mcard .mmeta{padding-inline:14px;color:var(--muted);font-size:.88rem}
-.mcard>a:hover .mname,.mcard>a:focus-visible .mname{text-decoration:underline;text-underline-offset:3px}
+
 .mcard .cred{position:static;display:block;padding:0 14px 12px;margin-top:-6px;font-size:.72rem;color:var(--muted);background:none}
-.mcard .cred a{color:inherit}
+
 .mh2{margin-top:36px;margin-bottom:12px;font-size:1.35rem;color:var(--heading)}
 .mother{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
 .mother a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--control);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:600;font-size:.92rem}
@@ -541,7 +541,7 @@ section.block.rtype{padding-top:28px}
 .faq dd{margin:4px 0 0;color:var(--muted)}
 .srchead{font-size:1rem;margin:28px 0 6px}
 .srclist{margin:0;padding-left:1.2em;font-size:.9rem;color:var(--muted)}
-.srclist a{color:inherit}
+
 #zahlen .tips,#kriterien .tips{margin-top:16px}
 
 /* Empfehlungen als Textliste (ohne Produktbilder): Name als Werbelink, darunter wofür */
@@ -570,7 +570,7 @@ section.block.rtype{padding-top:28px}
    beim Überfahren kräftiger. Bewusst schwache Regel (nur Elementselektoren), Navigation, Karten, Pillen und Brotkrumen überschreiben sie. */
 :where(main :is(p, li, dd, td, th, figcaption)) a{color:var(--priel);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 :where(main :is(p, li, dd, td, th, figcaption)) a:hover{color:var(--rust-text);text-decoration-thickness:2px}
-.cmp th a,.intro a,.yeartext a,.related>p a,.fcols li a,.alike a,.explore.tips span a,.smore a{font-weight:400}
+.cmp th a,.smore a{font-weight:400}
 
 /* Sichtbarer Stand der Inhalte */
 .stand{margin:28px 0 0;font-size:.82rem;color:var(--muted)}
@@ -646,9 +646,9 @@ table.cal .n a{min-height:34px}
 /* Kartenrahmen nur bei Tastaturfokus, nicht nach Mausklick oder Antippen */
 .bird:focus-within,.pair:focus-within{outline:0}
 .bird:has(:focus-visible),.pair:has(:focus-visible){outline:3px solid var(--rust);outline-offset:2px}
-.stand a{color:inherit}
+
 .fproject{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
-.fproject a{color:inherit}
+
 /* Ruf-Kasten: Knopf oben bündig zur Überschrift, enger an der Kante, Text daneben; Bildangabe unter dem Text */
 .callbox{align-items:flex-start;gap:14px;padding:14px 18px 14px 14px}
 .callbox .play{margin:0;flex:none;left:auto;top:auto}
@@ -671,13 +671,15 @@ section.block>.wrap>:last-child,section.block>.wrap>:last-child>:last-child{marg
 .toc a,.mother a,.pills a{transition:background-color .15s,border-color .15s}
 .toc a:hover,.mother a:hover,.pills a:hover{background:color-mix(in srgb,var(--fg) 6%,var(--surface));border-color:var(--fg)}
 
-/* --- Linktypen (siehe README, „Redaktionsregeln“) ---
-   1. Textlink in Absätzen, Listen und Tabellen: Priel-Blau, dünn unterstrichen; beim Überfahren dunkelrot, dicker unterstrichen
-   2. Leiser Link (Bildnachweise, Stand-Zeile, Fußzeile): Textfarbe, unterstrichen
+/* --- Linktypen (Redaktionsregeln: README, „Links“) ---
+   1. Textlink (Absätze, Listen, Tabellen, Überschriften, „Unterschiede ansehen“): Priel, 1 px unterstrichen, normale Schrift;
+      fremde Seiten und Werbelinks mit ↗; Hover und Fokus: Rost, 2 px
+   2. Leiser Link (Brotkrumen, Fuß, Stand, Quellen, Bildnachweise): gedämpft oder Textfarbe, fein unterstrichen; Hover: Rost
    3. Pille (Mehr erfahren, Inhalt, Nach Aussehen): gleiche Form, Größe und Fläche; fremde Seiten mit ↗
    4. Schaltfläche (.btn): Hauptweg einer Seite
-   5. Karte (Arten, Doppelgänger, Weiter entdecken): ganze Fläche klickbar */
-.prose a:hover,.intro a:hover,.yeartext a:hover{color:var(--rust-text)}
+   5. Karte (Arten, Meere, Monate, Doppelgänger, Weiter entdecken): ganze Fläche klickbar; Hover und Fokus: Titel Rost und unterstrichen,
+      Karten mit Schatten heben sich (nicht bei reduzierter Bewegung)
+   Die Farbe Rost steht im Text immer als --rust-text (AA); --rust nur für Rahmen und Linien. */
 .pills a,.toc a,.mother a{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--control);background:var(--surface);color:var(--fg);font:600 .9rem var(--body);text-decoration:none}
 
 /* Anleitungen „Tieren helfen“: Kopf mit Foto rechts */
@@ -686,7 +688,7 @@ section.block>.wrap>:last-child,section.block>.wrap>:last-child>:last-child{marg
 .hp-photo{margin:6px 0 0}
 .hp-photo img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow)}
 .hp-photo figcaption{margin-top:6px;font-size:.78rem;color:var(--muted)}
-.hp-photo figcaption a{color:inherit}
+
 
 /* „Nicht verwechseln“-Kasten: Bild und Name sind klickbar */
 .alike .alike-img{display:block;border-radius:6px;overflow:hidden}
@@ -701,3 +703,22 @@ section.block>.wrap>:last-child,section.block>.wrap>:last-child>:last-child{marg
 /* Vergleichskarten komplett klickbar: Klicks auf die Bildunterschrift gehen durch zum Kartenlink, die Credit-Links darin bleiben eigene Links */
 .pair figcaption{pointer-events:none}
 .pair figcaption a{pointer-events:auto;position:relative;z-index:2}
+
+/* 1. Textlink: Basis steht oben (:where(main …) a); hier Überschriften, Weiter-Link und fremde Seiten */
+.seabar-more,.alike h2 a,.h3 a{color:var(--priel);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.seabar-more::after{content:" →" / "";display:inline-block;text-decoration:none}
+:where(main :is(p,li,dd,td,th)) a[target=_blank]::after{content:"↗";content:"↗" / "";display:inline-block;margin-left:.25em;font-size:.85em;text-decoration:none}
+.cred a::after,.cb-cred a::after,.spot-cred a::after,.srclist a::after,figcaption a[target=_blank]::after,.stand a::after,.fproject a::after{content:none}
+.explore.tips span a{font-weight:400}
+.pair:hover .to,.pair:focus-within .to{color:var(--rust-text);text-decoration-thickness:2px}
+
+/* 2. Leiser Link */
+.crumbs a,.fcols li a{color:var(--muted)}
+.crumbs a,.fcols li a,.cred a,.cb-cred a,.spot-cred a,.stand a,.fproject a,.srclist a,figcaption a{font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
+.cred a,.cb-cred a,.spot-cred a,.stand a,.fproject a,.srclist a,figcaption a{color:inherit}
+.crumbs a:hover,.fcols li a:hover,.cred a:hover,.cb-cred a:hover,.spot-cred a:hover,.stand a:hover,.fproject a:hover,.srclist a:hover{color:var(--rust-text);text-decoration-color:currentColor}
+
+/* 5. Karte: Hover und Fokus gleich, Titel unterstrichen; Karten mit Schatten heben sich */
+:is(.seacard>a,.birdtiles li>a,.mcard>a,.explore:not(.tips) a,.monthlinks a,.pager a,.s6-link):is(:hover,:focus-visible) :is(b,.bt-n,.mname){color:var(--rust-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.seacard>a:focus-visible,.birdtiles li>a:focus-visible,.explore:not(.tips) a:focus-visible{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.seacard>a,.birdtiles li>a,.explore a{transition:none}.seacard>a:is(:hover,:focus-visible),.birdtiles li>a:is(:hover,:focus-visible),.explore a:is(:hover,:focus-visible){transform:none}}
