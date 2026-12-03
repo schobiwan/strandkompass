@@ -29,10 +29,11 @@ Gilt gleich für Vogel-, Waldtier-, Meeres- und Gartentierkompass. Dieser Abschn
 
 ## Ablauf je Änderung
 1. `npm ci` (einmalig), dann `npm run build`
-2. `npm test` (`tools/check.py`: Links, Fotos, Bildnachweise, Daten; dann der gemeinsame Seitentest mit axe hell und dunkel)
-3. `npm run perf` (Leistungsbudget, Seiten und Grenzen in `tests/kompass/kompass.config.mjs`). Nur die Startseite: `NUR_START=1 npm run perf`. Zum Vergleich auch den Stand vor der Änderung messen, die Punkte schwanken um etwa ±3.
-4. Commit als Nico, dann `git push origin main`
-5. Vorschau veröffentlichen und prüfen, dass die Änderung live ist (`https://meereskompass.de/version.txt`)
+2. `npm run test:links` (Einheitlichkeit: jeder sichtbare Link muss zu einem bekannten Linkstil in `tests/kompass/links-baseline.json` passen; ein neuer Stil lässt die Prüfung scheitern. Gewollt? `node tests/kompass/links.mjs --update`). Außerdem auf einheitliche Abstände, Größen, Farben, Hover und sauberen Code achten, keine toten oder doppelten Regeln.
+3. `npm test` (`tools/check.py`: Links, Fotos, Bildnachweise, Daten; dann der gemeinsame Seitentest mit axe hell und dunkel)
+4. `npm run perf` (Leistungsbudget, Seiten und Grenzen in `tests/kompass/kompass.config.mjs`). Nur die Startseite: `NUR_START=1 npm run perf`. Zum Vergleich auch den Stand vor der Änderung messen, die Punkte schwanken um etwa ±3.
+5. Commit als Nico, dann `git push origin main`
+6. Vorschau veröffentlichen und prüfen, dass die Änderung live ist (`https://meereskompass.de/version.txt`)
 
 ## Vorschau-Artifact
 - Artifact „Meereskompass Website“: https://claude.ai/artifact/6N5Ft7rGrivLCDRvnM5TDv

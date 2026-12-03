@@ -7,6 +7,7 @@
     "check": "python3 tools/check.py",
     "test": "python3 tools/check.py && node tests/kompass/seiten.mjs",
     "test:seiten": "node tests/kompass/seiten.mjs",
+    "test:links": "node tests/kompass/links.mjs",
     "perf": "node tests/kompass/perf.mjs"
   },
   "devDependencies": {
