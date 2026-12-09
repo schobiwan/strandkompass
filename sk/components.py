@@ -51,10 +51,10 @@ def feedback_href(topic="", kind="Hinweis"):
     subj = f"{SITE}: {kind}" + (f" zu {topic}" if topic else "")
     return f"mailto:{FEEDBACK_MAIL}?subject={quote(subj)}&amp;body={quote('Seite: ')}{FB_PAGE}{quote(chr(10) + chr(10))}"
 
-def byline(R, topic=""):
+def byline(R, topic="", stand=None):
     """Sichtbare Autorenzeile mit Stand und Feedback-Link per E-Mail; passt zu author in den strukturierten Daten.
     topic: Name der Seite für den Betreff, z. B. der Artname."""
-    return (f'<p class="stand">Von <a href="{R}ueber/index.html" rel="author">Nico Schober</a> · Stand: {STAND}'
+    return (f'<p class="stand">Von <a href="{R}ueber/index.html" rel="author">Nico Schober</a> · Stand: {stand or STAND}'
             f' · <a href="{feedback_href(topic)}">Fehler entdeckt? Schreib mir</a></p>')
 
 def tldr_box(content):
@@ -134,7 +134,7 @@ def months_bar(s):
 def pair_card(R, p, h="h2"):
     figs = "".join(f'<figure>{img(R, photo_key(k))}<figcaption><span aria-hidden="true">{esc(name_of(k))}</span><small>{credit(photo_key(k), True)}</small></figcaption></figure>' for k in (p["a"], p["b"]))
     return (f'<li class="pair"> <div class="ph"> {figs} </div> <div class="pb"> <{h}><a class="pair-link" href="{R}unterscheiden/{p["k"]}/index.html">'
-            f'{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}?</a></{h}> <p>{esc(p["short"])}</p> <span class="to" aria-hidden="true">Alle Unterschiede</span> </div> </li>')
+            f'{esc(pair_name(p))}?</a></{h}> <p>{esc(p["short"])}</p> <span class="to" aria-hidden="true">Alle Unterschiede</span> </div> </li>')
 
 def chipset(legend, g, items):
     return f'<fieldset><legend>{legend}</legend><div class="fchips">' + "".join(

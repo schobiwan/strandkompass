@@ -6,9 +6,9 @@ Schlüssel = Gruppenname aus data.GROUPS. Die Karten, Zahlen und Verweise kommen
 
 GROUP_INFO = {
     "Seevögel": dict(
-        title="Seevögel an Nord- und Ostsee bestimmen: Möwen, Watvögel",
+        title="Seevögel bestimmen: Möwe, Austernfischer, Säbelschnäbler & Co.",
         h1="Seevögel an Nord- und Ostsee",
-        desc="Seevögel der deutschen Küste mit Foto, Ruf zum Anhören und Erkennungsmerkmalen: Möwen, Austernfischer, Säbelschnäbler, Eiderente, Basstölpel und mehr.",
+        desc="Welcher Seevogel ist das? Möwen, Watvögel und Enten der deutschen Küste mit Foto, Ruf zum Anhören und Erkennungsmerkmal, von Silbermöwe bis Basstölpel.",
         intro=["An der deutschen Küste begegnen dir vor allem Möwen, Watvögel und Meeresenten. Möwen unterscheidest du am besten an Rückenfarbe, Beinen und Schnabel, Watvögel an der Schnabelform und daran, wie sie sich bewegen.",
                "Basstölpel, Trottellumme, Tordalk und Dreizehenmöwe brüten in Deutschland nur auf Helgoland. Im Wattenmeer rasten im Frühjahr und Herbst Hunderttausende Knutts, Pfuhlschnepfen und Große Brachvögel, und im Winter liegen Eisenten zu Hunderttausenden auf der Ostsee. Bei fast allen Seevögeln kannst du dir den Ruf anhören."]),
     "Robben": dict(
@@ -36,9 +36,9 @@ GROUP_INFO = {
         intro=["Die häufigste Schnecke an Steinen und Buhnen ist die Gemeine Strandschnecke. An der Nordsee findest du außerdem die großen Gehäuse der Wellhornschnecke und die flachen Schalen der Pantoffelschnecke, die oft zu kleinen Türmen aufeinandersitzen.",
                "Im Watt sitzen bei Ebbe Tausende winzige Wattschnecken, an den Felsen von Helgoland die hütchenförmigen Napfschnecken. Leere Gehäuse der Wellhornschnecke bewohnen gern Einsiedlerkrebse."]),
     "Quallen": dict(
-        title="Quallen in Nord- und Ostsee: Welche brennen?",
+        title="Quallen in Nord- und Ostsee: Feuerqualle brennt, Ohrenqualle nicht",
         h1="Quallen an Nord- und Ostsee",
-        desc="Welche Quallen gibt es in Nordsee und Ostsee und welche brennen? Ohrenqualle, Feuerqualle, Kompassqualle, Blaue Nesselqualle und mehr mit Foto auf einen Blick.",
+        desc="Welche Quallen brennen? Feuerqualle, Kompassqualle und Blaue Nesselqualle ja, die Ohrenqualle kaum. Alle Quallen in Nord- und Ostsee mit Foto auf einen Blick.",
         intro=["In der Ostsee treiben vor allem Ohrenquallen, die kaum brennen, und im Spätsommer Feuerquallen. Die Nordsee hat mehr Arten: Kompassqualle, Blaue Nesselqualle und die große Lungenqualle kommen dazu.",
                "Auch gestrandete Quallen und abgerissene Tentakel können noch nesseln, also besser nicht anfassen. Die Seestachelbeere und die eingeschleppte Meerwalnuss sind streng genommen keine Quallen, sondern Rippenquallen ohne Nesselzellen."]),
     "Krebse & Würmer": dict(

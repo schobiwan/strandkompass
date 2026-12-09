@@ -8,7 +8,9 @@ from ..products import gear_block, gear_for_group
 
 def pair_title(p):
     """Titel fürs Suchergebnis: lange Artnamen bekommen den kürzeren Zusatz, damit die Frage ganz zu lesen ist."""
-    q = f"{name_of(p['a'])} oder {name_of(p['b'])}?"
+    if p.get("title"):
+        return p["title"]   # von Hand: Frage mit kurzer Antwort, z. B. „Seehund oder Kegelrobbe? Kurze Schnauze = Seehund“
+    q = f"{pair_name(p)}?"
     return next((t for t in (f"{q} So erkennst du den Unterschied", f"{q} Die Unterschiede") if len(t) <= 60), q)
 
 
@@ -38,6 +40,12 @@ def build_pairs():
         gi = lambda q: GROUPS.index(BY[q["a"]]["grp"]) if q["a"] in BY and BY[q["a"]]["grp"] in GROUPS else len(GROUPS)
         rnd = random.Random(p["k"]); tie = {q["k"]: rnd.random() for q in others}
         rel = sorted(others, key=lambda q: (abs(gi(q) - gi(p)), tie[q["k"]]))[:3]
-        body = f'''<article class="wrap pairpage"> <h1>{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}?</h1> <p class="intro">{esc(p["short"])}</p> {tldr_box(p["tip"])} <div class="ph big"> {figs} </div> <section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"> <thead><tr><td></td><th scope="col">{esc(name_of(p["a"]))}</th><th scope="col">{esc(name_of(p["b"]))}</th></tr></thead> <tbody>{rows}</tbody> </table></div> <p class="actions"> {btns} </p> </section> {byline(R, f'{name_of(p["a"])} oder {name_of(p["b"])}')} <details class="fold related" open data-fold><summary><h2>Weitere Doppelgänger</h2></summary> <ul class="pairs three">{"".join(pair_card(R, q, "h3") for q in rel)}</ul> </details> </article>''' + gear_block(gear_for_group(grp(p)))
+        notes = ""
+        if p.get("notes") or p.get("sources"):
+            notes = ('<section class="life" aria-labelledby="h-more"> <h2 id="h-more">Mehr dazu</h2> '
+                     + "".join(f'<details class="fold" open data-fold><summary><h3>{esc(h)}</h3></summary><p>{esc(t)}</p></details>' for h, t in p.get("notes", []))
+                     + (' <p class="mtip">Quellen: ' + ", ".join(ext_link(u, esc(n)) for n, u in p["sources"]) + '</p>' if p.get("sources") else "")
+                     + ' </section>')
+        body = f'''<article class="wrap pairpage"> <h1>{esc(pair_name(p))}?</h1> <p class="intro">{esc(p["short"])}</p> {tldr_box(p["tip"])} <div class="ph big"> {figs} </div> <section aria-labelledby="h-cmp"> <h2 id="h-cmp">Die Unterschiede</h2> <div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"> <thead><tr><td></td><th scope="col">{esc(name_of(p["a"]))}</th><th scope="col">{esc(name_of(p["b"]))}</th></tr></thead> <tbody>{rows}</tbody> </table></div> <p class="actions"> {btns} </p> </section> {notes}{byline(R, pair_name(p), p.get("stand", STAND))} <details class="fold related" open data-fold><summary><h2>Weitere Doppelgänger</h2></summary> <ul class="pairs three">{"".join(pair_card(R, q, "h3") for q in rel)}</ul> </details> </article>''' + gear_block(gear_for_group(grp(p)))
         write(f"unterscheiden/{p['k']}/index.html", page(f"unterscheiden/{p['k']}/index.html", pair_title(p), p["short"], body, active="unterscheiden",
-              crumbs=[("Doppelgänger", "unterscheiden/index.html"), (f"{name_of(p['a'])} oder {name_of(p['b'])}", "")]))
+              crumbs=[("Doppelgänger", "unterscheiden/index.html"), (pair_name(p), "")]))

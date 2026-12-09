@@ -69,9 +69,13 @@ def finalize():
                     "--legal-comments=none", f"--outdir={os.path.join(OUT, 'assets')}", "--log-level=warning"], check=True)
     # Sitemap mit Bildangaben: Art- und Vergleichsseiten nennen ihre Fotos, damit Google sie in der Bildersuche der richtigen Seite zuordnet
     pics = {f"arten/{s['k']}/": [s["k"]] for s in SPECIES}
-    from data_aussehen import LOOKS
+    from data_aussehen import LOOKS, LOOKS_UPDATED
     pics.update({f"aussehen/{m['slug']}/": [k for k, _ in m["items"]] for m in LOOKS})
     pics.update({f"unterscheiden/{p['k']}/": [photo_key(p["a"]), photo_key(p["b"])] for p in PAIRS})
+    # lastmod je Vergleich und Merkmal-Seite nur, wenn sie wirklich überarbeitet wurden (Feld "updated" in data.py bzw. LOOKS_UPDATED)
+    upd = {f"unterscheiden/{p['k']}/": p["updated"] for p in PAIRS if p.get("updated")}
+    upd.update({f"aussehen/{m['slug']}/": LOOKS_UPDATED for m in LOOKS})
+    upd.update({f"arten/{gslug(g)}/": LOOKS_UPDATED for g in ("Seevögel", "Quallen")})   # neue Titel und Beschreibungen
     urls = []
     for d, _, fs in os.walk(OUT):
         for f in fs:
@@ -80,7 +84,7 @@ def finalize():
                 urls.append(rel[:-len("index.html")])
     urls.sort(key=lambda u: (u.count("/"), u))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-          + "".join(f"  <url><loc>{DOMAIN}/{u}</loc>" + (f"<lastmod>{DEEP.get(u.split('/')[1], {}).get('updated', CONTENT_UPDATED)}</lastmod>" if u.startswith(("arten/", "unterscheiden/", "aussehen/")) and u.count("/") == 2 else "") + "".join(f"<image:image><image:loc>{DOMAIN}/photos/{k}.webp</image:loc></image:image>" for k in pics.get(u, []))
+          + "".join(f"  <url><loc>{DOMAIN}/{u}</loc>" + (f"<lastmod>{upd.get(u) or DEEP.get(u.split('/')[1], {}).get('updated', CONTENT_UPDATED)}</lastmod>" if u.startswith(("arten/", "unterscheiden/", "aussehen/")) and u.count("/") == 2 else "") + "".join(f"<image:image><image:loc>{DOMAIN}/photos/{k}.webp</image:loc></image:image>" for k in pics.get(u, []))
                     + "</url>\n" for u in urls) + "</urlset>\n")
     write("llms.txt", llms_txt())
     cache_bust()
@@ -97,7 +101,7 @@ def llms_txt():
     arten = "\n".join(f"- [{s['n']} ({s['lat']})]({u('arten/' + s['k'] + '/')}): {s['short']}" for s in sorted(SPECIES, key=skey))
     from data_aussehen import LOOKS
     looks = "\n".join(f"- [{m['h1']}]({u('aussehen/' + m['slug'] + '/')})" for m in LOOKS)
-    pairs = "\n".join(f"- [{name_of(p['a'])} oder {name_of(p['b'])}?]({u('unterscheiden/' + p['k'] + '/')})" for p in PAIRS)
+    pairs = "\n".join(f"- [{pair_name(p)}?]({u('unterscheiden/' + p['k'] + '/')})" for p in PAIRS)
     return f"""# {SITE}
 
 > Seevögel, Robben, Wale und Delfine an Nord- und Ostsee erkennen, dazu Quallen, Muscheln und andere Strandfunde: {len(SPECIES)} Steckbriefe mit Foto, Merkmalen, Vorkommen in Nordsee und Ostsee und im Jahresverlauf, Rufe der Seevögel zum Anhören und {len(PAIRS)} Vergleiche ähnlicher Arten. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos und Rufaufnahmen von Wikimedia Commons unter freien Lizenzen.

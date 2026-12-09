@@ -1,6 +1,6 @@
 # Meereskompass
 
-> Seevögel, Robben, Wale und Delfine an Nord- und Ostsee erkennen, dazu Quallen, Muscheln und andere Strandfunde: 80 Steckbriefe mit Foto, Merkmalen, Vorkommen in Nordsee und Ostsee und im Jahresverlauf, Rufe der Seevögel zum Anhören und 26 Vergleiche ähnlicher Arten. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos und Rufaufnahmen von Wikimedia Commons unter freien Lizenzen.
+> Seevögel, Robben, Wale und Delfine an Nord- und Ostsee erkennen, dazu Quallen, Muscheln und andere Strandfunde: 80 Steckbriefe mit Foto, Merkmalen, Vorkommen in Nordsee und Ostsee und im Jahresverlauf, Rufe der Seevögel zum Anhören und 28 Vergleiche ähnlicher Arten. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos und Rufaufnahmen von Wikimedia Commons unter freien Lizenzen.
 
 Sprache: Deutsch. Angaben zu Vorkommen und Jahreszeiten sind grobe Richtwerte für die deutsche Küste.
 
@@ -149,7 +149,7 @@ Sprache: Deutsch. Angaben zu Vorkommen und Jahreszeiten sind grobe Richtwerte f�
 - [Brandseeschwalbe oder Flussseeschwalbe?](https://meereskompass.de/unterscheiden/brandseeschwalbe-oder-flussseeschwalbe/)
 - [Basstölpel oder Silbermöwe?](https://meereskompass.de/unterscheiden/basstoelpel-oder-silbermoewe/)
 - [Seehund oder Kegelrobbe?](https://meereskompass.de/unterscheiden/seehund-oder-kegelrobbe/)
-- [Schweinswal oder Großer Tümmler?](https://meereskompass.de/unterscheiden/schweinswal-oder-grosser-tuemmler/)
+- [Schweinswal oder Delfin?](https://meereskompass.de/unterscheiden/schweinswal-oder-grosser-tuemmler/)
 - [Weißschnauzendelfin oder Großer Tümmler?](https://meereskompass.de/unterscheiden/weissschnauzendelfin-oder-grosser-tuemmler/)
 - [Herzmuschel oder Baltische Plattmuschel?](https://meereskompass.de/unterscheiden/herzmuschel-oder-plattmuschel/)
 - [Pantoffelschnecke oder Gemeine Napfschnecke?](https://meereskompass.de/unterscheiden/pantoffelschnecke-oder-napfschnecke/)
@@ -157,11 +157,13 @@ Sprache: Deutsch. Angaben zu Vorkommen und Jahreszeiten sind grobe Richtwerte f�
 - [Feuerqualle oder Blaue Nesselqualle?](https://meereskompass.de/unterscheiden/feuerqualle-oder-blaue-nesselqualle/)
 - [Feuerqualle oder Kompassqualle?](https://meereskompass.de/unterscheiden/feuerqualle-oder-kompassqualle/)
 - [Seestachelbeere oder Ohrenqualle?](https://meereskompass.de/unterscheiden/seestachelbeere-oder-ohrenqualle/)
+- [Ohrenqualle oder Feuerqualle?](https://meereskompass.de/unterscheiden/ohrenqualle-oder-feuerqualle/)
 - [Strandkrabbe oder Gemeine Schwimmkrabbe?](https://meereskompass.de/unterscheiden/strandkrabbe-oder-schwimmkrabbe/)
 - [Gemeiner Seestern oder Gewöhnlicher Schlangenstern?](https://meereskompass.de/unterscheiden/seestern-oder-schlangenstern/)
 - [Strandseeigel oder Herzigel?](https://meereskompass.de/unterscheiden/strandseeigel-oder-herzigel/)
 - [Blasentang oder Sägetang?](https://meereskompass.de/unterscheiden/blasentang-oder-saegetang/)
 - [Nixentäschchen (Rochen-Ei) oder Katzenhai-Ei?](https://meereskompass.de/unterscheiden/nixentaeschchen-oder-katzenhai-ei/)
+- [Bernstein oder Stein?](https://meereskompass.de/unterscheiden/bernstein-oder-stein/)
 
 ## Über
 - [Über den Meereskompass](https://meereskompass.de/ueber/): Betreiber, Quellen, Finanzierung, Fehler melden

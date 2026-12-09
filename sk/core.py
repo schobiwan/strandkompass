@@ -77,6 +77,10 @@ def photo_key(key):
 def name_of(key):
     return BY[key]["n"] if key in BY else EXT[key]["n"]
 
+def pair_name(p):
+    """Name eines Vergleichs als Frage ohne Fragezeichen („Seehund oder Kegelrobbe“); p["h1"] überschreibt ihn, z. B. „Schweinswal oder Delfin“."""
+    return p.get("h1") or f'{name_of(p["a"])} oder {name_of(p["b"])}'
+
 def lat_of(key):
     return BY[key]["lat"] if key in BY else EXT[key]["lat"]
 

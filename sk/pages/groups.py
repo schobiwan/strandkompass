@@ -31,7 +31,7 @@ def build_groups():
                      f'Welche Arten es an deinem Meer gibt, zeigen die Seiten <a href="{R}nordsee/index.html">Nordsee</a> und <a href="{R}ostsee/index.html">Ostsee</a>.</p>') if only_n else ""
         pairs = [p for p in PAIRS if p["a"] in keys or p["b"] in keys]
         pp = ('<h2>Leicht zu verwechseln</h2><div class="pills">' + "".join(
-              f'<a href="{R}unterscheiden/{p["k"]}/index.html">{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}?</a>' for p in pairs) + '</div>') if pairs else ""
+              f'<a href="{R}unterscheiden/{p["k"]}/index.html">{esc(pair_name(p))}?</a>' for p in pairs) + '</div>') if pairs else ""
         looks = []
         for s in ss:
             for m in looks_for(s["k"]):

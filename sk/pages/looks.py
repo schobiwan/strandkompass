@@ -15,6 +15,20 @@ def mcard(R, key, why, i):
     return (f'<li class="mcard" data-act="{acts_attr(s["act"])}"><a href="{R}arten/{key}/index.html">{img(R, key, "", eager=i < 3, sizes="(max-width: 600px) 92vw, 300px")}'
             f'<span class="mname">{esc(s["n"])}</span><span class="mwhy">{esc(why)}</span><span class="mmeta">{esc(s["grp"])} · {esc(s["sz"])}</span></a>{cred(key)}</li>')
 
+def look_texts(m):
+    """Titel und Beschreibung einer Merkmal-Seite: die Frage, dann gleich die wahrscheinlichsten Arten (die ersten Einträge der Liste, so viele wie in 70 Zeichen passen)."""
+    q = m.get("q", m["h1"])
+    names = [re.sub(r"\s*\(.*?\)", "", BY[k]["n"]) for k, _ in m["items"]]   # ohne Klammerzusatz
+    for n in (3, 2, 1):
+        shown = names[:n]
+        title = f"{q}? " + ((", ".join(shown[:-1]) + " oder " + shown[-1]) if n == len(names) and n > 1 else ", ".join(shown) + (" u. a." if n < len(names) else ""))
+        if len(title) <= 70:
+            break
+    top = names[:3]
+    kommen = (", ".join(top) + " u. a.") if len(names) > 3 else (", ".join(top[:-1]) + " und " + top[-1] + ".")
+    desc = f'{q}? Infrage kommen {kommen} {len(names)} Arten mit Foto und Erkennungsmerkmal.'
+    return title, desc
+
 def others_nav(R, cur=None):
     return '<ul class="mother">' + "".join(f'<li><a href="{R}aussehen/{o["slug"]}/index.html">{esc(o["h1"])}</a></li>' for o in LOOKS if o is not cur) + '</ul>'
 
@@ -39,7 +53,7 @@ def build_looks():
         keys = {k for k, _ in m["items"]}
         pairs = [p for p in PAIRS if p["a"] in keys and p["b"] in keys]
         pp = ('<details class="fold mfold" open data-fold><summary><h2 class="mh2">Leicht zu verwechseln</h2></summary><ul class="mother">' + "".join(
-              f'<li><a href="{R}unterscheiden/{p["k"]}/index.html">{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}?</a></li>' for p in pairs) + '</ul></details>') if pairs else ""
+              f'<li><a href="{R}unterscheiden/{p["k"]}/index.html">{esc(pair_name(p))}?</a></li>' for p in pairs) + '</ul></details>') if pairs else ""
         faq = m.get("faq", [])
         faq_html = ""
         if faq:
@@ -53,11 +67,8 @@ def build_looks():
                 f'<p class="mtip">Nicht dabei? Auf der <a href="{R}index.html#arten">Startseite</a> kannst du nach mehreren Merkmalen zugleich suchen.</p>'
                 f'<h2 class="mh2">Weitere Merkmale</h2>{others_nav(R, m)} {byline(R, m["h1"])} </div> </section>'
                 + gear_block(gear_for_group(BY[m["items"][0][0]]["grp"])))
-        names = ", ".join(BY[k]["n"] for k, _ in m["items"])
         ld_list = ld({"@context": "https://schema.org", "@type": "ItemList", "name": m["h1"], "numberOfItems": len(m["items"]),
                       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": BY[k]["n"], "url": f"{DOMAIN}/arten/{k}/"} for i, (k, _) in enumerate(m["items"])]})
-        desc = f'{m["h1"]}? {len(m["items"])} Arten von Nord- und Ostsee, auf die das passt, mit Foto und Erkennungsmerkmal: {names}.'
-        # Titelformel wie beim Vogelkompass (rankt dort am besten): „Vogel mit gelbem Bauch? 7 heimische Arten mit Fotos“
-        title = f'{m["h1"]}? {len(m["items"])} Arten mit Fotos' if m["title"].endswith(": diese Arten passen") else m["title"]
-        write(f'aussehen/{m["slug"]}/index.html', page(f'aussehen/{m["slug"]}/index.html', title, desc[:300], body, active="aussehen",
+        title, desc = look_texts(m)
+        write(f'aussehen/{m["slug"]}/index.html', page(f'aussehen/{m["slug"]}/index.html', title, desc, body, active="aussehen",
               crumbs=[("Nach Aussehen", "aussehen/index.html"), (m["h1"], "")], seafilter=False, og=f'{m["items"][0][0]}.webp', extra_ld=ld_list + (ld({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-DE", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}) if faq else "")))

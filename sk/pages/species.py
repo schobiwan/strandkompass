@@ -9,7 +9,7 @@ from ..trips import species_tour
 from .looks import looks_for
 
 # Zusätzliche Vergleichsseiten und Küstenlinks für einzelne Arten
-EXTRA_PAIRS = {"grosser-tuemmler": ["weissschnauzendelfin-oder-grosser-tuemmler"]}
+EXTRA_PAIRS = {"grosser-tuemmler": ["weissschnauzendelfin-oder-grosser-tuemmler"], "ohrenqualle": ["ohrenqualle-oder-feuerqualle"], "feuerqualle": ["ohrenqualle-oder-feuerqualle"]}
 SEA_LINKS = {"grosser-tuemmler"}
 
 def build_arten_index():
@@ -42,10 +42,11 @@ def build_species(s):
         p = PAIRBY[s["alike"]]
         other = p["b"] if p["a"] == k else p["a"]
         okey = photo_key(other)
-        ahref = f'{R}arten/{other}/index.html' if other in BY else f'{R}unterscheiden/{p["k"]}/index.html'
-        extra_pairs = "".join(f' <p><a class="alike-main" href="{R}unterscheiden/{q}/index.html">{esc(name_of(PAIRBY[q]["a"]))} oder {esc(name_of(PAIRBY[q]["b"]))}? Alle Unterschiede</a></p>' for q in EXTRA_PAIRS.get(k, []))
-        alike = (f'<section class="alike" aria-labelledby="h-alike"> <a class="alike-img" href="{ahref}" tabindex="-1" aria-hidden="true">{img(R, okey, "")}</a> <div> <h2 id="h-alike">Nicht verwechseln mit <a href="{ahref}">{esc(mit_artikel(other, "dat"))}</a></h2> '
-                 f'<p>{esc(p["short"])}</p> <p><a class="alike-main" href="{R}unterscheiden/{p["k"]}/index.html">{esc(name_of(p["a"]))} oder {esc(name_of(p["b"]))}? Alle Unterschiede</a></p>{extra_pairs} </div> </section>')
+        mit = p.get("mit") if k == p["a"] else None   # z. B. „Stein und Phosphor“: Heading und Bild führen dann zur Vergleichsseite
+        ahref = f'{R}arten/{other}/index.html' if other in BY and not mit else f'{R}unterscheiden/{p["k"]}/index.html'
+        extra_pairs = "".join(f' <p><a class="alike-main" href="{R}unterscheiden/{q}/index.html">{esc(pair_name(PAIRBY[q]))}? Alle Unterschiede</a></p>' for q in EXTRA_PAIRS.get(k, []))
+        alike = (f'<section class="alike" aria-labelledby="h-alike"> <a class="alike-img" href="{ahref}" tabindex="-1" aria-hidden="true">{img(R, okey, "")}</a> <div> <h2 id="h-alike">Nicht verwechseln mit <a href="{ahref}">{esc(mit or mit_artikel(other, "dat"))}</a></h2> '
+                 f'<p>{esc(p["short"])}</p> <p><a class="alike-main" href="{R}unterscheiden/{p["k"]}/index.html">{esc(pair_name(p))}? Alle Unterschiede</a></p>{extra_pairs} </div> </section>')
     # Vertiefung (DEEP in data.py): eigener Titel, häufige Fragen, Quellen
     deep = DEEP.get(k, {})
     faq = ""
