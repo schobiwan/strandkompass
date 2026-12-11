@@ -835,7 +835,7 @@ S("kegelrobbe", "Kegelrobbe", "f", "Halichoerus grypus", "Robben", ["nord", "ost
    ["Die Jungen", "Sie tragen in den ersten Wochen ein weißes Fell und werden etwa drei Wochen gesäugt."],
    ["Gut zu wissen", "Kegelrobben waren an der deutschen Küste fast ausgerottet und sind erst seit einigen Jahrzehnten zurück."]],
   "Auf Helgoland gilt mindestens 30 m Abstand, sonst je nach Ort mehr. Kegelrobben können beißen. Nie zwischen Mutter und Junges gehen und Hunde fernhalten.",
-  "Zur Wurfzeit im Dezember die Helgoländer Düne besuchen und den markierten Wegen folgen.",
+  "Zur Wurfzeit von November bis Januar (Hochphase etwa Mitte November bis Mitte Januar) die Helgoländer Düne besuchen und den markierten Wegen folgen.",
   "seehund-oder-kegelrobbe"),
 S("weissschnauzendelfin", "Weißschnauzendelfin", "m", "Lagenorhynchus albirostris", "Wale & Delfine", ["nord"], ["Offenes Meer"], "xl", "2,5–3 m", 280, ALL, [6, 7, 8, 9],
   "Weißschnauzendelfine leben in der zentralen und nördlichen Nordsee. Von der deutschen Küste aus sind sie selten zu sehen, eher von der Fähre nach Helgoland.",

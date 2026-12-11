@@ -228,6 +228,7 @@ GUIDES = [
             ("Warnrufe ernst nehmen", "Kreisen Seeschwalben rufend über dir oder stoßen auf dich herab, bist du einem Nest zu nah. Geh ruhig zurück."),
             ("Beste Zeit zum Beobachten", "Zwei bis drei Stunden vor Hochwasser kommen die Vögel nah an die Küste, weil das Watt überflutet wird. Ein ruhiger Platz am Deich ist dann ideal."),
             ("Führungen nutzen", "Ranger und Schutzstationen bieten Vogelführungen an. Dort lernst du die Arten kennen und siehst sie mit Spektiv ganz nah."),
+            ("Silvester", 'Auch Feuerwerk scheucht rastende Wasservögel und Gänse auf. Wie das wirkt und wie du Rücksicht nimmst, steht im Beitrag <a href="https://vogelkompass.de/aktuell/silvester-voegel-feuerwerk/">Silvesterfeuerwerk und Vögel</a> im Vogelkompass.'),
             ("Mitzählen", 'Welche Arten gerade rasten, zeigt das <a href="{R}strandjahr/index.html">Küstenjahr</a>. Zum Bestimmen im Gelände hilft das passende <a href="{R}ratgeber/fernglas/index.html">Fernglas</a>.'),
         ],
         species=["alpenstrandlaeufer", "sanderling", "austernfischer", "ringelgans", "brandgans", "flussseeschwalbe"],
