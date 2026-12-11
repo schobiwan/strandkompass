@@ -11,6 +11,7 @@ from .looks import looks_for
 # Zusätzliche Vergleichsseiten und Küstenlinks für einzelne Arten
 EXTRA_PAIRS = {"grosser-tuemmler": ["weissschnauzendelfin-oder-grosser-tuemmler"], "ohrenqualle": ["ohrenqualle-oder-feuerqualle"], "feuerqualle": ["ohrenqualle-oder-feuerqualle"]}
 SEA_LINKS = {"grosser-tuemmler"}
+HELP_GUIDES = {"kegelrobbe": [("kegelrobben-helgoland", "Kegelrobben-Babys auf Helgoland")]}   # Anleitung unter „Mehr erfahren“
 
 def build_arten_index():
     R = "../"
@@ -61,6 +62,7 @@ def build_species(s):
             ("Nach Aussehen", "".join(pill(f'{R}aussehen/{m["slug"]}/index.html', m["h1"]) for m in looks_for(k))),
             ("Ausrüstung", (pill(f"{R}ratgeber/fernglas/index.html", "Fernglas für die Küste") if s["grp"] in MOBILE else "") + gear_inline(species_pick(s))),
             ("Erleben", species_tour(s)),
+            ("Tieren helfen", "".join(pill(f"{R}helfen/{h}/index.html", t) for h, t in HELP_GUIDES.get(k, []))),
             ("Weiterlesen", ext_link(wiki, 'Wikipedia')),
             ("Quellen", "".join(ext_link(u, esc(t)) for t, u in deep.get("sources", [])))]
     adshort = AD_SHORT.replace("Werbelink zu Amazon: Kaufst du darüber", "Werbelink zu Amazon bzw. GetYourGuide: Kaufst oder buchst du darüber") if species_tour(s) else AD_SHORT

@@ -58,20 +58,23 @@ def build_helfen():
         sp = '<div class="pills">' + "".join(f'<a href="{R}arten/{s}/index.html">{esc(name_of(s))}</a>' for s in g["species"]) + "</div>"
         faq = '<div class="faq">' + "".join(f'<details class="fold faqitem" open data-fold><summary><h3>{esc(q)}</h3></summary><p>{_html(R, a)}</p></details>' for q, a in g["faq"]) + "</div>"
         src = ('<h3 class="srchead">Quellen</h3><ul class="srclist">' + "".join(f"<li>{ext_link(esc(u), esc(t))}</li>" for t, u in g["sources"]) + "</ul>") if g["sources"] else ""
+        wurf = (f'<section class="block" aria-labelledby="h-wurf"><div class="wrap"><h2 id="h-wurf">{esc(g["wurf"][0])}</h2>'
+                + "".join(f"<p>{_html(R, t)}</p>" for t in g["wurf"][1]) + '</div></section>') if g.get("wurf") else ""
         more = [GUIDES[(i + n) % len(GUIDES)]["slug"] for n in (1, 2, 3)]
         body = (f'<section class="block page"> <div class="wrap"> <div class="hp-head"> <div> <h1>{esc(g["title"])}</h1> <p class="intro">{esc(g["intro"])}</p> </div> '
                 f'<figure class="hp-photo">{img(R, k, name_of(k), eager=True, sizes="(max-width: 760px) 92vw, 420px")}<figcaption>{credit(k)}</figcaption></figure> </div> '
                 f'{tldr_box(g["tldr"])} </div> </section>'
+                f'{wurf}'
                 f'<section class="block" aria-labelledby="h-steps"><div class="wrap"><h2 id="h-steps">So hilfst du richtig</h2>{steps}</div></section>'
                 f'<section class="block" aria-labelledby="h-tips"><div class="wrap"><h2 id="h-tips">Gut zu wissen</h2>{tips}</div></section>'
                 f'<section class="block" aria-labelledby="h-arten"><div class="wrap"><h2 id="h-arten">Die Arten dazu</h2>{sp}</div></section>'
-                f'<section class="block" aria-labelledby="h-faq"><div class="wrap"><h2 id="h-faq">Häufige Fragen</h2>{faq}{src}{byline(R, g["name"])}</div></section>'
+                f'<section class="block" aria-labelledby="h-faq"><div class="wrap"><h2 id="h-faq">Häufige Fragen</h2>{faq}{src}{byline(R, g["name"], g.get("stand"))}</div></section>'
                 f'<section class="block" aria-labelledby="h-more"><div class="wrap"><h2 id="h-more">Weitere Anleitungen</h2>'
                 f'<p class="intro">Alle Anleitungen findest du unter <a href="{R}helfen/index.html">Tieren helfen</a>.</p>{helfen_cards(R, more)}</div></section>')
         plain = lambda t: re.sub(r"<[^>]+>", "", t.replace("{R}", ""))
         ld_all = ld({"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"], "inLanguage": "de-DE",
                      "image": f"{DOMAIN}/photos/{k}.webp", "author": AUTHOR, "publisher": {"@id": ORG_ID},
-                     "datePublished": PUBLISHED, "dateModified": PUBLISHED, "mainEntityOfPage": f"{DOMAIN}/helfen/{g['slug']}/"}) + \
+                     "datePublished": PUBLISHED, "dateModified": g.get("updated", PUBLISHED), "mainEntityOfPage": f"{DOMAIN}/helfen/{g['slug']}/"}) + \
                  ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                      {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in g["faq"]]})
         write(path, page(path, g["title"], g["desc"], body, active="helfen", seafilter=False, og=f"{k}.webp",

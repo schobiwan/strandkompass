@@ -5,7 +5,7 @@ Gegenstück zu „Selber machen“ beim Vogelkompass. Grundlage sind Seehundstat
 Nationalparkverwaltungen, Landesbehörden und NABU (Quellen je Anleitung). Stand der Telefonnummern: November 2026.
 
 Felder: slug, name (Kurzname für Karten), title (h1 und Seitentitel), desc (Meta-Beschreibung), photo (Artschlüssel fürs Foto),
-card (Text der Karte), intro, tldr [(Begriff, Text)], steps [(Schritt, Text)], tips [(Titel, Text)], species [Artschlüssel],
+card (Text der Karte), intro, wurf (optional: (Überschrift, [Absätze]), Antwortabschnitt vor den Schritten), updated/stand (optional, ISO-Datum und Text für Stand), tldr [(Begriff, Text)], steps [(Schritt, Text)], tips [(Titel, Text)], species [Artschlüssel],
 faq [(Frage, Antwort)], sources [(Titel, URL)]. In steps, tips und intro ist einfaches HTML erlaubt (Links, Telefonnummern)."""
 
 SEEHUNDSTATION_NORDDEICH = ("Seehundstation Nationalpark-Haus Norden-Norddeich", "https://www.seehundstation-norddeich.de/")
@@ -90,14 +90,19 @@ GUIDES = [
     ),
     dict(
         slug="kegelrobben-helgoland", name="Kegelrobben-Babys auf Helgoland", photo="kegelrobbe",
-        title="Kegelrobben-Babys auf Helgoland: beobachten mit Abstand",
-        desc="Von November bis Januar kommen auf der Helgoländer Düne über 1.000 Kegelrobben zur Welt. Wann du sie siehst, welche Regeln gelten und wie du die Tiere nicht störst.",
+        title="Kegelrobben auf Helgoland im Winter: Wurfzeit, 30 m Abstand",
+        desc="Kegelrobben werfen auf der Helgoländer Düne von November bis Januar, Hochphase Mitte November bis Mitte Januar. Es gelten 30 Meter Abstand. So siehst du sie ohne zu stören.",
+        updated="2026-12-11", stand="Dezember 2026",
         card="Von November bis Januar auf der Düne: wann, wo und mit welchem Abstand.",
         intro="Jeden Winter wird die Düne vor Helgoland zur größten Kinderstube der Kegelrobben in Deutschland. In der Wurfsaison 2025/26 kamen dort 1.077 Junge zur Welt. Mit etwas Abstand erlebst du Mütter und weiße Robbenbabys ganz aus der Nähe, ohne sie zu stören.",
-        tldr=[("Wann", "November bis Januar, die meisten Jungen im Dezember"),
+        tldr=[("Wann", "November bis Januar, Hochphase etwa Mitte November bis Mitte Januar"),
               ("Wo", "Strände der Helgoländer Düne, mit der Dünenfähre ab der Hauptinsel"),
               ("Abstand", "immer mindestens 30 Meter, auch zu ruhenden Tieren"),
               ("Nie", "anfassen, füttern, Lärm machen oder Locklaute nachahmen")],
+        wurf=("Wurfzeit: wann, wo, mit welchem Abstand",
+              ["Kegelrobben bekommen ihre Jungen auf der Helgoländer Düne von November bis Januar, die Hochphase liegt etwa zwischen Mitte November und Mitte Januar. Zu allen Tieren gilt auf Helgoland immer ein Abstand von mindestens 30 Metern.",
+               "Wie viele Junge dann am Strand liegen, zeigt die Saison 2024/25: Das erste Junge kam am 7. November zur Welt. Bei der Parallelzählung am 10. Dezember 2024 zählte man an Land 971 Jungtiere, eine Woche später, am 18. Dezember, waren es 930. Der Bericht im Heft „Seevögel“ des Vereins Jordsand geht davon aus, dass tatsächlich noch mehr Junge geboren wurden, weil die ersten zur Zählung schon abgeschwommen waren.",
+               "Nicht sicher, ob du Kegelrobbe oder Seehund siehst? Das klärt der Vergleich <a href=\"{R}unterscheiden/seehund-oder-kegelrobbe/index.html\">Seehund oder Kegelrobbe</a>, mehr zur Art steht im <a href=\"{R}arten/kegelrobbe/index.html\">Steckbrief der Kegelrobbe</a>. Was sonst im Winter an der Küste los ist, zeigt die <a href=\"{R}strandjahr/dezember/index.html\">Küste im Dezember</a>. Findest du anderswo eine junge Robbe allein, hilft <a href=\"{R}helfen/robbe-am-strand/index.html\">Junge Robbe am Strand</a>. Gesichter und Säugen siehst du aus 30 Metern am besten mit einem <a href=\"{R}ratgeber/fernglas/index.html\">Fernglas</a>."]),
         steps=[("Mit der Dünenfähre übersetzen", "Die Düne erreichst du mit der kleinen Fähre von der Hauptinsel. Achte auf die Durchsage an Bord: Dort hörst du, welche Strände gerade offen sind."),
                ("Auf dem Dünenrundweg bleiben", "Der ausgeschilderte Rundweg führt über den Panoramaweg am Nordstrand, den Südstrand und durch das Innere der Düne. Folge den Schildern und den Hinweisen der Betreuerinnen und Betreuer vor Ort."),
                ("30 Meter Abstand halten", "Das gilt für Mütter mit Jungen genauso wie für ruhende Robben. Kommst du einem Jungen aus Versehen zu nah, geh ruhig, aber zügig zurück."),
@@ -109,7 +114,7 @@ GUIDES = [
               ("Auch Paarungszeit", "Gleichzeitig mit den Geburten paaren sich die Kegelrobben. Bullen verteidigen ihre Plätze und können schnell werden: noch ein Grund für Abstand."),
               ("Fernglas statt Nähe", "Mit Fernglas oder Teleobjektiv siehst du Gesichter, Krallen und das Säugen, ohne näher heranzugehen. Locklaute oder Rufe, um ein besseres Foto zu bekommen, stören die Tiere.")],
         species=["kegelrobbe", "seehund"],
-        faq=[("Wann ist die beste Zeit für Robbenbabys auf Helgoland?", "Die ersten Jungen kommen Anfang November zur Welt, die meisten im Dezember. Bis in den Januar hinein gibt es weitere Geburten, danach verschwinden die weißen Jungen nach und nach."),
+        faq=[("Wann ist die beste Zeit für Robbenbabys auf Helgoland?", "Die Wurfzeit dauert von November bis Januar, die Hochphase liegt etwa von Mitte November bis Mitte Januar. 2024 kam das erste Junge am 7. November zur Welt, den Höchststand an Land zählte der Verein Jordsand am 10. Dezember. Danach verschwinden die weißen Jungen nach und nach."),
              ("Wie viele Kegelrobben werden auf Helgoland geboren?", "In der Wurfsaison 2025/26 waren es 1.077 Junge. Zusammen mit dem Wattenmeer von den Niederlanden bis Dänemark wurden 3.385 Jungtiere gezählt, so viele wie nie seit Beginn der gemeinsamen Zählungen."),
              ("Darf ich ein Junges ohne Mutter ins Wasser bringen oder füttern?", "Nein. Robben dürfen nicht angefasst und nicht gefüttert werden. Ein Junges allein am Strand ist bei Kegelrobben fast immer normal. Wirkt es krank oder verletzt, sag den Betreuern auf der Düne Bescheid."),
              ("Gibt es auch außerhalb der Wurfzeit Robben auf der Düne?", "Ja, Kegelrobben und Seehunde liegen das ganze Jahr auf der Düne. Von Ende Februar bis in den April kommen viele Kegelrobben zum Fellwechsel."),
