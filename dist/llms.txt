@@ -1,6 +1,6 @@
 # Meereskompass
 
-> Seevögel, Robben, Wale und Delfine an Nord- und Ostsee erkennen, dazu Quallen, Muscheln und andere Strandfunde: 80 Steckbriefe mit Foto, Merkmalen, Vorkommen in Nordsee und Ostsee und im Jahresverlauf, Rufe der Seevögel zum Anhören und 28 Vergleiche ähnlicher Arten. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos und Rufaufnahmen von Wikimedia Commons unter freien Lizenzen.
+> Seevögel, Robben, Wale und Delfine an Nord- und Ostsee erkennen, dazu Quallen, Muscheln und andere Strandfunde: 81 Steckbriefe mit Foto, Merkmalen, Vorkommen in Nordsee und Ostsee und im Jahresverlauf, Rufe der Seevögel zum Anhören und 28 Vergleiche ähnlicher Arten. Privates, unabhängiges Angebot von Nico Schober aus Bremen. Fotos und Rufaufnahmen von Wikimedia Commons unter freien Lizenzen.
 
 Sprache: Deutsch. Angaben zu Vorkommen und Jahreszeiten sind grobe Richtwerte für die deutsche Küste.
 
@@ -103,6 +103,7 @@ Sprache: Deutsch. Angaben zu Vorkommen und Jahreszeiten sind grobe Richtwerte f�
 - [Miesmuschel (Mytilus edulis)](https://meereskompass.de/arten/miesmuschel/): Längliche, blauschwarze Muschel, die in dichten Bänken an Steinen, Buhnen und im Watt sitzt.
 - [Nixentäschchen (Rochen-Ei) (Rajidae)](https://meereskompass.de/arten/nixentaeschchen/): Schwarze, rechteckige Eikapsel mit vier Hörnchen. Darin ist ein junger Rochen herangewachsen.
 - [Nordseegarnele (Crangon crangon)](https://meereskompass.de/arten/nordseegarnele/): Kleine, sandfarbene Garnele, die sich blitzschnell im Sand eingräbt. Auf dem Teller heißt sie Krabbe.
+- [Ohrenlerche (Eremophila alpestris)](https://meereskompass.de/arten/ohrenlerche/): Kleine Lerche mit gelbem Gesicht und schwarzer Maske, die im Winter am Strand und im Vorland nach Samen sucht.
 - [Ohrenqualle (Aurelia aurita)](https://meereskompass.de/arten/ohrenqualle/): Durchsichtige, flache Qualle mit vier ringförmigen Organen in der Mitte, die wie Ohren aussehen.
 - [Pantoffelschnecke (Crepidula fornicata)](https://meereskompass.de/arten/pantoffelschnecke/): Flache Schnecke, die innen ein kleines Querbrett hat und dadurch aussieht wie ein Pantoffel.
 - [Pazifische Auster (Magallana gigas)](https://meereskompass.de/arten/auster/): Große, unregelmäßig geformte Muschel mit blättrig-schuppiger, grauer Schale.
