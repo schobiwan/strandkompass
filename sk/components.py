@@ -161,9 +161,15 @@ def hinweisbox(s):
     h = HINWEISE.get(s["k"])
     if not h:
         return ""
-    titel, text = h["jetzt"] if datetime.date.today().isoformat() <= h["bis"] else h["danach"]
+    live = datetime.date.today().isoformat() <= h["bis"]
+    titel, text = h["jetzt"] if live else h["danach"]
+    zusatz = ""
+    if live and h.get("zusatz_jetzt"):
+        satz, ziele = h["zusatz_jetzt"]
+        links = " und ".join(ext_link(u, esc(t)) for t, u in ziele)
+        zusatz = f'<p>{esc(satz)} {links}.</p>'
     return (f'<section class="hinweis" aria-labelledby="h-hinweis"><h2 id="h-hinweis">{esc(titel)}</h2>'
-            f'<p>{esc(text)}</p><p>{ext_link(h["url"], esc(h["link"]))}</p></section>')
+            f'<p>{esc(text)}</p>{zusatz}<p>{ext_link(h["url"], esc(h["link"]))}</p></section>')
 
 def seabox(s):
     note = SEA_NOTE.get(s["k"], {})

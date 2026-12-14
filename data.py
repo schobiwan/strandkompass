@@ -1109,6 +1109,7 @@ MONTH_EVENTS = {
 HINWEISE = {
  "kegelrobbe": {"bis": "2026-12-18", "url": "https://www.ndr.de/nachrichten/schleswig-holstein/kegelrobben-ticker-was-ist-los-auf-der-duene,robbenticker-100.html",
   "link": "Zum Kegelrobben-Ticker des NDR",
+  "zusatz_jetzt": ("Der Stream läuft auch auf", [("Twitch (ARD)", "https://www.twitch.tv/ard"), ("YouTube", "https://www.youtube.com/live/CqSmjpuSaT0")]),
   "jetzt": ("Gerade live: Kegelrobben auf der Helgoländer Düne",
             "Vom 14. bis 18. Dezember 2026 zeigt der NDR die Kinderstube der Kegelrobben auf der Helgoländer Düne rund um die Uhr im Livestream. Ein Ticker berichtet, was auf der Düne gerade los ist. Dort kommen zwischen November und Januar über 1.000 Jungtiere zur Welt."),
   "danach": ("Kegelrobben im NDR-Livestream",
