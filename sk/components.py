@@ -155,6 +155,16 @@ def seapair(R, overview=False):
                     "Ein fast geschlossenes Binnenmeer mit Bodden, Förden und Steilküsten. Im Winter rasten hier riesige Entenschwärme.")
             + '</ul>' + ('' if overview else f'<p class="actions"><a class="btn ghost" href="{R}nordsee-ostsee/index.html">Alle Unterschiede ansehen</a></p>') + '</div></section>')
 
+def hinweisbox(s):
+    """Aktuelle Meldung zur Art (HINWEISE in data.py); nach dem Datum „bis“ erscheint die Fassung „danach“."""
+    import datetime
+    h = HINWEISE.get(s["k"])
+    if not h:
+        return ""
+    titel, text = h["jetzt"] if datetime.date.today().isoformat() <= h["bis"] else h["danach"]
+    return (f'<section class="hinweis" aria-labelledby="h-hinweis"><h2 id="h-hinweis">{esc(titel)}</h2>'
+            f'<p>{esc(text)}</p><p>{ext_link(h["url"], esc(h["link"]))}</p></section>')
+
 def seabox(s):
     note = SEA_NOTE.get(s["k"], {})
     cols = ""

@@ -1105,6 +1105,16 @@ MONTH_EVENTS = {
 }
 
 # Unterschiede zwischen Nord- und Ostsee je Fund (wird auf der Fundseite gezeigt)
+# Hinweisboxen auf Artseiten (aktuelle Meldungen). Bis einschließlich „bis“ gilt „jetzt“, danach „danach“ (Baudatum entscheidet).
+HINWEISE = {
+ "kegelrobbe": {"bis": "2026-12-18", "url": "https://www.ndr.de/nachrichten/schleswig-holstein/kegelrobben-ticker-was-ist-los-auf-der-duene,robbenticker-100.html",
+  "link": "Zum Kegelrobben-Ticker des NDR",
+  "jetzt": ("Gerade live: Kegelrobben auf der Helgoländer Düne",
+            "Vom 14. bis 18. Dezember 2026 zeigt der NDR die Kinderstube der Kegelrobben auf der Helgoländer Düne rund um die Uhr im Livestream. Ein Ticker berichtet, was auf der Düne gerade los ist. Dort kommen zwischen November und Januar über 1.000 Jungtiere zur Welt."),
+  "danach": ("Kegelrobben im NDR-Livestream",
+             "Vom 14. bis 18. Dezember 2026 hat der NDR die Kinderstube der Kegelrobben auf der Helgoländer Düne rund um die Uhr live gezeigt. Im Ticker kannst du nachlesen, was in dieser Zeit auf der Düne los war. Dort kommen zwischen November und Januar über 1.000 Jungtiere zur Welt.")},
+}
+
 SEA_NOTE = {
  "kuestenseeschwalbe": {"nord": "Brütet auf Inseln und Halligen, etwa auf Amrum und Hallig Norderoog.", "ost": "Brütet in kleinerer Zahl an Strandwällen und auf kleinen Inseln."},
  "brandseeschwalbe": {"nord": "Brütet in wenigen großen Kolonien im Wattenmeer, im Sommer häufig vor den Stränden.", "ost": "Nur wenige Kolonien, etwa am Graswarder bei Heiligenhafen."},

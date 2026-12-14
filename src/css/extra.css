@@ -469,12 +469,13 @@ main .grp-h{margin:44px 0 16px}
 .grid-head{row-gap:10px}
 main .grp-h:first-of-type{margin-top:28px}
 
-/* Kurz gesagt: das Wichtigste zur Art auf einen Blick (wie beim Vogelkompass) */
-.tldr{background:var(--surface);border-radius:8px;box-shadow:var(--shadow);border-left:4px solid var(--moss);padding:16px 20px 18px;margin:0 0 32px}
-.tldr h2{font-size:1.2rem;color:var(--heading);margin:0 0 10px}
+/* Kurz gesagt: das Wichtigste zur Art auf einen Blick (wie beim Vogelkompass); Hinweisbox für aktuelle Meldungen in gleicher Gestalt */
+.tldr,.hinweis{background:var(--surface);border-radius:8px;box-shadow:var(--shadow);border-left:4px solid var(--moss);padding:16px 20px 18px;margin:0 0 32px}
+.tldr h2,.hinweis h2{font-size:1.2rem;color:var(--heading);margin:0 0 10px}
 .tldr dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
 .tldr dt{font-weight:700;color:var(--muted);font-size:.9rem}
 .tldr dd{margin:0}
+.hinweis p{margin:0;max-width:70ch}.hinweis p+p{margin-top:8px}
 @media(max-width:520px){.tldr dl{grid-template-columns:1fr;gap:0}.tldr dd{margin-bottom:8px}}
 
 /* Blättern zwischen Arten oder Monaten: schlichte Textlinks mit Pfeil, getrennt durch eine feine Linie */

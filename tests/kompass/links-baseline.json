@@ -28,6 +28,7 @@
  " | p.stand | rgb(86, 102, 100) | underline | 400 | - | - | intern",
  " | p.yeartext | rgb(44, 106, 128) | underline | 400 | - | - | intern",
  " | section.alike | rgb(44, 106, 128) | underline | 600 | - | - | intern",
+ " | section.hinweis | rgb(44, 106, 128) | underline | 400 | - | \"↗\" / \"\" | extern",
  " | small.cb-cred | rgb(86, 102, 100) | underline | 400 | - | - | extern",
  " | small.cred | rgb(86, 102, 100) | underline | 400 | - | - | extern",
  " | table.cal | rgb(86, 102, 100) | none | 700 | - | - | intern",
