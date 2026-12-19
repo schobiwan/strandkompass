@@ -1286,9 +1286,9 @@ DEEP = {
   ],
  },
  "nixentaeschchen": {
-  "updated": "2026-11-14",
-  "title": "Nixentäschchen: Rochen-Ei am Strand erkennen und melden",
-  "desc": "Nixentäschchen gefunden? Die schwarze Eikapsel mit vier Hörnchen stammt von einem Rochen. Merkmale, Herkunft und Unterschied zum Katzenhai-Ei.",
+  "updated": "2026-12-19",
+  "title": "Nixentäschchen: Rochenei am Strand erkennen und melden",
+  "desc": "Rochenei gefunden? Das schwarze Nixentäschchen mit vier Hörnchen ist die Eikapsel eines Rochens. Merkmale, Herkunft und Unterschied zum Katzenhai-Ei.",
   "life": [["Welche Rochen-Eier findet man?", "An der Nordsee werden vor allem Kapseln von Nagelrochen und Sternrochen gemeldet, andere Arten sind sehr selten. Die Kapsel des Nagelrochens hat kurze Hörnchen und breite Seitenränder."],
            ["Warum sind Rochen selten geworden?", "Der Nagelrochen wurde vor rund hundert Jahren in großen Mengen aus der deutschen Nordsee gefischt. Durch Überfischung ist er im Wattenmeer fast verschwunden. Er vermehrt sich langsam: Ein Weibchen wird erst mit etwa acht Jahren geschlechtsreif. Leere Kapseln an unseren Stränden wurden oft aus Westeuropa herangetrieben."]],
   "faq": [

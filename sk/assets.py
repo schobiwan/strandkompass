@@ -74,7 +74,7 @@ def finalize():
     pics.update({f"unterscheiden/{p['k']}/": [photo_key(p["a"]), photo_key(p["b"])] for p in PAIRS})
     # lastmod je Vergleich und Merkmal-Seite nur, wenn sie wirklich überarbeitet wurden (Feld "updated" in data.py bzw. LOOKS_UPDATED)
     upd = {f"unterscheiden/{p['k']}/": p["updated"] for p in PAIRS if p.get("updated")}
-    upd.update({f"aussehen/{m['slug']}/": LOOKS_UPDATED for m in LOOKS})
+    upd.update({f"aussehen/{m['slug']}/": m.get("updated", LOOKS_UPDATED) for m in LOOKS})
     upd.update({f"arten/{gslug(g)}/": LOOKS_UPDATED for g in ("Seevögel", "Quallen")})   # neue Titel und Beschreibungen
     urls = []
     for d, _, fs in os.walk(OUT):
