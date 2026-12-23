@@ -519,10 +519,11 @@ main .grp-h:first-of-type{margin-top:28px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--control);color:var(--fg);text-decoration:none;font-weight:600;font-size:.9rem}
 .toc a:hover{border-color:var(--forest)}
-.cmp-wrap{overflow-x:auto;background:var(--surface);border-radius:8px;box-shadow:var(--shadow);margin-top:8px}
+.cmp-wrap{position:relative;overflow-x:auto;background:var(--surface);border-radius:8px;box-shadow:var(--shadow);margin-top:8px}
 table.cmp{border-collapse:collapse;width:100%;min-width:680px;font-size:.92rem}
 .cmp th,.cmp td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
 .cmp thead th,.cmp thead td{border-top:0;color:var(--muted);font-size:.8rem;font-weight:700}
+.cmp thead th:first-child { font-weight: 400; }
 .cmp tbody th{font-weight:700;white-space:nowrap}
 .cmp tbody th a{display:inline-block;min-height:24px;padding-block:2px}
 .thumbnote{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
@@ -731,3 +732,45 @@ footer a.flogo:hover{color:var(--sea-ink);text-decoration-line:none}
 :is(.seacard>a,.birdtiles li>a,.mcard>a,.explore:not(.tips) a,.monthlinks a,.pager a,.s6-link):is(:hover,:focus-visible) :is(b,.bt-n,.mname){color:var(--rust-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .seacard>a:focus-visible,.birdtiles li>a:focus-visible,.explore:not(.tips) a:focus-visible{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){.seacard>a,.birdtiles li>a,.explore a{transition:none}.seacard>a:is(:hover,:focus-visible),.birdtiles li>a:is(:hover,:focus-visible),.explore a:is(:hover,:focus-visible){transform:none}}
+
+/* Am Computer sind die Abschnitte immer offen: Die Überschrift ist dann kein Bedienelement. Ohne tabindex (Chrome meldet ihn an summary als Problem) nimmt visibility sie aus dem Tab-Lauf, ihr Inhalt bleibt sichtbar und vorlesbar. */
+@media not all and (max-width: 760px) {
+  .fold[data-fold] > summary { visibility: hidden; }
+  .fold[data-fold] > summary > * { visibility: visible; }
+}
+
+/* Klickflächen mindestens 40 px. Kleine Links und Knöpfe bekommen eine unsichtbare Fläche bis 40 px (das Aussehen bleibt);
+   untereinander stehende Listen brauchen dafür echte Höhe. */
+:where(
+.brand,
+.flogo,
+.crumbs a,
+.smore a,
+.related > p a,
+.seabar-more,
+a.cred,
+.cred a,
+.chip,
+.hchip,
+.cmp a,
+.cal a,
+#active button,
+.clear
+) { position: relative; }
+.brand::before,
+.flogo::before,
+.crumbs a::before,
+.smore a::before,
+.related > p a::before,
+.seabar-more::before,
+a.cred::before,
+.cred a::before,
+.chip::before,
+.hchip::before,
+.cmp a::before,
+.cal a::before,
+#active button::before,
+.clear::before { content: ""; position: absolute; inset: min(0px, calc(50% - 1.25rem)); }
+footer .fcols li a, footer .flegal a { padding-block: .7rem; }
+.srclist a { display: inline-block; padding-block: .625rem; }
+.srclist { gap: 0; }

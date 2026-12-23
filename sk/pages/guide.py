@@ -73,7 +73,7 @@ def build_guide():
     ("Brillenträger", "Mindestens 15 mm Augenabstand und Augenmuscheln zum Herunterdrehen, damit du mit Brille das ganze Bild siehst.")])}</div></section>
 <section class="block" id="modelle" aria-labelledby="h-mod"><div class="wrap"><h2 id="h-mod">Vier 8x42-Ferngläser im Vergleich</h2>
 <p class="intro">Vier bewährte Gläser vom Einstieg bis zur gehobenen Mittelklasse. Die Preise schwanken stark, deshalb nenne ich Preisklassen und verlinke auf die aktuellen Angebote.</p>
-<div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"><thead><tr><td>Modell</td><th scope="col">Preisklasse</th><th scope="col">Gewicht</th><th scope="col">Sehfeld auf 1.000 m</th><th scope="col">Naheinstellung</th><th scope="col">Augenabstand</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"><thead><tr><th scope="col">Modell</th><th scope="col">Preisklasse</th><th scope="col">Gewicht</th><th scope="col">Sehfeld auf 1.000 m</th><th scope="col">Naheinstellung</th><th scope="col">Augenabstand</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="thumbnote">Angaben laut Hersteller, beim Celestron Gewicht laut Testmessung von OutdoorGearLab. Stand November 2026.</p></div></section>
 {models}
 <section class="block" id="pflege" aria-labelledby="h-pfl"><div class="wrap"><h2 id="h-pfl">Pflege nach dem Strand</h2><ol class="tiplist">
