@@ -551,7 +551,8 @@ section.block.rtype{padding-top:28px}
 .gearlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0;max-width:70ch}
 .gearlist li{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
 .gearlist li:first-child{border-top:0;padding-top:0}
-.gearlist a{align-self:flex-start;min-height:24px}
+.gearlist a{align-self:flex-start;position:relative}
+.gearlist a::before{content:"";position:absolute;inset:-9px 0} /* Klickfläche rund 44 px, Aussehen unverändert */
 .gearlist span:not(.sr-only){color:var(--muted)}
 
 /* Artseite: „Kurz gesagt“ rechts in der Seitenspalte, mitlaufend; auf dem Handy oben */
