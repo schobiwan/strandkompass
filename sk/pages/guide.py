@@ -44,7 +44,7 @@ SOURCES = [
 def build_guide():
     R = "../../"
     tips = lambda xs: '<ul class="tips">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in xs) + "</ul>"
-    rows = "".join(f'<tr><th scope="row"><a href="#{m["id"]}">{esc(m["name"])}</a></th><td>{m["klasse"]}</td><td>{m["gewicht"]}</td><td>{m["sehfeld"]}</td><td>{m["nah"]}</td><td>{m["augen"]}</td></tr>' for m in MODELLE)
+    rows = "".join(f'<tr><th scope="row"><a href="#{m["id"]}">{esc(m["name"])}</a></th><td data-label="Preisklasse">{m["klasse"]}</td><td data-label="Gewicht">{m["gewicht"]}</td><td data-label="Sehfeld auf 1.000 m">{m["sehfeld"]}</td><td data-label="Naheinstellung">{m["nah"]}</td><td data-label="Augenabstand">{m["augen"]}</td></tr>' for m in MODELLE)
     models = "".join(
         f'<section class="block rtype" id="{m["id"]}" aria-labelledby="h-{m["id"]}"><div class="wrap"><h2 id="h-{m["id"]}">{esc(m["name"])}</h2><div class="rcols">'
         f'<div><h3>Spricht dafür</h3><ul class="rlist plus">{"".join(f"<li>{esc(g)}</li>" for g in m["gut"])}</ul></div>'
@@ -73,7 +73,7 @@ def build_guide():
     ("Brillenträger", "Mindestens 15 mm Augenabstand und Augenmuscheln zum Herunterdrehen, damit du mit Brille das ganze Bild siehst.")])}</div></section>
 <section class="block" id="modelle" aria-labelledby="h-mod"><div class="wrap"><h2 id="h-mod">Vier 8x42-Ferngläser im Vergleich</h2>
 <p class="intro">Vier bewährte Gläser vom Einstieg bis zur gehobenen Mittelklasse. Die Preise schwanken stark, deshalb nenne ich Preisklassen und verlinke auf die aktuellen Angebote.</p>
-<div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar"><table class="cmp"><thead><tr><td>Modell</td><th scope="col">Preisklasse</th><th scope="col">Gewicht</th><th scope="col">Sehfeld auf 1.000 m</th><th scope="col">Naheinstellung</th><th scope="col">Augenabstand</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="cmp-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle"><table class="cmp"><thead><tr><td>Modell</td><th scope="col">Preisklasse</th><th scope="col">Gewicht</th><th scope="col">Sehfeld auf 1.000 m</th><th scope="col">Naheinstellung</th><th scope="col">Augenabstand</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="thumbnote">Angaben laut Hersteller, beim Celestron Gewicht laut Testmessung von OutdoorGearLab. Stand November 2026.</p></div></section>
 {models}
 <section class="block" id="pflege" aria-labelledby="h-pfl"><div class="wrap"><h2 id="h-pfl">Pflege nach dem Strand</h2><ol class="tiplist">

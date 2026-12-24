@@ -731,3 +731,13 @@ footer a.flogo:hover{color:var(--sea-ink);text-decoration-line:none}
 :is(.seacard>a,.birdtiles li>a,.mcard>a,.explore:not(.tips) a,.monthlinks a,.pager a,.s6-link):is(:hover,:focus-visible) :is(b,.bt-n,.mname){color:var(--rust-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .seacard>a:focus-visible,.birdtiles li>a:focus-visible,.explore:not(.tips) a:focus-visible{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){.seacard>a,.birdtiles li>a,.explore a{transition:none}.seacard>a:is(:hover,:focus-visible),.birdtiles li>a:is(:hover,:focus-visible),.explore a:is(:hover,:focus-visible){transform:none}}
+@media(max-width:760px){
+ table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:100%}
+ table.cmp{min-width:0}
+ table.cmp thead{display:none}
+ table.cmp tr{padding:12px 14px;border-top:1px solid var(--line)}
+ table.cmp tr:first-child{border-top:0}
+ table.cmp th{padding:0 0 6px;border:0;white-space:normal;font-weight:700;color:var(--heading)}
+ table.cmp td{padding:4px 0;border:0;overflow-wrap:anywhere}
+ table.cmp td:before{content:attr(data-label);display:block;font-size:.76rem;font-weight:700;color:var(--muted)}
+}
