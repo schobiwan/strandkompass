@@ -777,7 +777,7 @@ S("bernstein", "Bernstein", "m", "fossiles Baumharz", "Strandfunde", ["nord", "o
   [["Größe", "meist erbsen- bis daumengroß"], ["Wo zu finden", "im angespülten Tang, an der Ostsee und an der Nordsee"], ["Alter", "baltischer Bernstein ist etwa 40 Millionen Jahre alt"]],
   [["Was ist das?", "Versteinertes Harz von Bäumen. In manchen Stücken sind Insekten oder Pflanzenteile eingeschlossen."],
    ["Wann finden?", "Nach Stürmen mit auflandigem Wind im Herbst und Winter, am besten früh am Morgen im frischen Spülsaum."],
-   ["Gut zu wissen", "Unter UV-Licht leuchtet Bernstein bläulich bis gelb. So findest du ihn auch in der Dämmerung."]],
+   ["Gut zu wissen", "Unter einer UV-Lampe mit 395 nm leuchtet Bernstein meist gelb bis orange. So findest du ihn auch in der Dämmerung."]],
   "Vorsicht an der Ostsee: Weißer Phosphor aus Weltkriegsmunition sieht Bernstein sehr ähnlich und kann sich beim Trocknen selbst entzünden. Funde nie in die Hosentasche stecken, sondern in einer Metalldose sammeln. Bei Verdacht nicht anfassen und die Polizei verständigen.",
   "Mit einer UV-Taschenlampe in der Dämmerung durch den frischen Tangsaum gehen. Bernstein leuchtet auf.",
   None),
@@ -1075,12 +1075,12 @@ PAIRS = [
             ("Feuerqualle ist Gelbe Haarqualle", "Mit „Feuerqualle“ ist die Gelbe Haarqualle (Cyanea capillata) gemeint. Wegen ihrer buschigen Tentakel heißt sie auch Löwenmähnenqualle. Weitere Fragen beantwortet die Seite zur roten Qualle.")],
   "sources": [("EUCC-D: Informationsfaltblatt für Badegäste (PDF)", "https://www.eucc-d.de/files/eucc/pdf/Aktuelle%20Projekte/InformationsfaltblattBadegaeste.final.pdf.pdf"), ("Planet Wissen: Quallen", "https://www.planet-wissen.de/natur/tiere_im_wasser/quallen/quallen-schoenheiten-100.html"),
               ("Spektrum: Die durchsichtigen Ohrenquallen sind ungefährlich", "https://www.spektrum.de/news/die-durchsichtigen-ohrenquallen-sind-ungefaehrlich/1753618")]},
- {"k": "bernstein-oder-stein", "a": "bernstein", "b": "huehnergott", "h1": "Bernstein oder Stein", "mit": "Stein und Phosphor", "updated": "2026-12-09", "stand": "Dezember 2026",
+ {"k": "bernstein-oder-stein", "a": "bernstein", "b": "huehnergott", "h1": "Bernstein oder Stein", "mit": "Stein und Phosphor", "updated": "2026-12-26", "stand": "Dezember 2026",
   "title": "Bernstein oder Stein? Bernstein ist leichter und weicher",
   "short": "Bernstein ist gelb bis hellbraun, wachsartig glänzend und leichter als ein normaler Stein. Feuerstein ist viel härter. Vorsicht: Phosphor sieht ähnlich aus.",
   "rows": [("Farbe", "gelb bis hellbraun, wachsartiger Glanz", "hellgrau bis fast schwarz, vereinzelt bräunlich oder grünlich"), ("Härte nach Mohs", "2 bis 2,5, mit einer Kupfermünze ritzbar", "6,5 bis 7")],
   "tip": "Leicht, wachsartig glänzend und weich: Bernstein. Sehr hart: Feuerstein. Gelbe, leichte Stücke können auch Phosphor sein.",
-  "notes": [("Weitere Proben für Bernstein", "Bernstein schwimmt in gesättigter Salzlösung, weil seine Dichte nur um 1,07 g/cm³ liegt. Gerieben an Wolle zieht er Papierschnipsel an. Unter UV-Licht leuchtet er grün oder blau, und echter Bernstein riecht, vor allem wenn er warm ist, noch leicht nach Holz und Wald."),
+  "notes": [("Weitere Proben für Bernstein", "Bernstein schwimmt in gesättigter Salzlösung, weil seine Dichte nur um 1,07 g/cm³ liegt. Gerieben an Wolle zieht er Papierschnipsel an. Unter UV-Licht leuchtet er, je nach Lampe gelb bis orange (395 nm) oder bläulich bis grünlich (365 nm), und echter Bernstein riecht, vor allem wenn er warm ist, noch leicht nach Holz und Wald."),
             ("Vorsicht: Phosphor sieht aus wie Bernstein", "Nach Angaben der Stadt Hannover sind Bernstein und weißer Phosphor beide gelb bis hellbraun, wachsartig glänzend und leichter als normale Steine. Weißer Phosphor ist hochgiftig und kann schwere Verbrennungen verursachen. Nass bleibt er harmlos, getrocknet kann er sich ab etwa 20 °C selbst entzünden. Bei Verdacht ruft man die Polizei unter 110."),
             ("Was ist ein Hühnergott?", "Ein Hühnergott ist ein Stein mit einem natürlich entstandenen Loch, meist aus einer Feuersteinknolle. An Nord- und Ostsee gilt er als beliebter Glücksbringer.")],
   "sources": [("Wikipedia: Bernstein", "https://de.wikipedia.org/wiki/Bernstein"), ("Wikipedia: Feuerstein", "https://de.wikipedia.org/wiki/Feuerstein"), ("Wikipedia: Hühnergott", "https://de.wikipedia.org/wiki/Hühnergott"),
@@ -1445,3 +1445,5 @@ DEEP.update({
   ],
  },
 })
+
+DEEP.setdefault("bernstein", {})["updated"] = "2026-12-26"

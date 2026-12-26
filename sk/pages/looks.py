@@ -64,6 +64,7 @@ def build_looks():
         body = (f'<section class="block page"> <div class="wrap"> <h1>{esc(m["h1"])}</h1> <p class="intro">{esc(m["intro"])}</p>'
                 f'<ul class="mlist">{"".join(mcard(R, k, w, i) for i, (k, w) in enumerate(m["items"]))}</ul> {pp}'
                 f'{faq_html}'
+                + (f'<p class="mtip">Selbst auf die Suche gehen: <a href="{R}ratgeber/bernstein-finden/index.html">Bernstein finden, wann, wo und womit</a></p>' if m["slug"] == "stein-am-strand" else "") +
                 f'<p class="mtip">Nicht dabei? Auf der <a href="{R}index.html#arten">Startseite</a> kannst du nach mehreren Merkmalen zugleich suchen.</p>'
                 f'<h2 class="mh2">Weitere Merkmale</h2>{others_nav(R, m)} {byline(R, m["h1"])} </div> </section>'
                 + gear_block(gear_for_group(BY[m["items"][0][0]]["grp"])))

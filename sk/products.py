@@ -4,9 +4,9 @@ from .core import *
 from .components import *
 
 PRODUCTS = {
- "uvlampe": dict(name="UV-Taschenlampe 365 nm",
-   why="Bernstein leuchtet unter UV-Licht bläulich bis gelb und fällt so im Tangsaum sofort auf. Nicht in die Augen leuchten.",
-   url="https://www.amazon.de/s?k=uv+taschenlampe+365nm&tag=" + TAG),
+ "uvlampe": dict(name="UV-Taschenlampe 395 nm",
+   why="Bernstein leuchtet unter 395 nm meist gelb bis orange und fällt so im Tangsaum auf. Phosphor schließt die Lampe nicht aus. Nicht in die Augen leuchten.",
+   url="https://www.amazon.de/s?k=uv+taschenlampe+395nm&tag=" + TAG),
  "buch": dict(name="Bestimmungsbuch Strand und Küste",
    why="Ein handliches Bestimmungsbuch für Muscheln, Schnecken, Quallen und Strandfunde an Nord- und Ostsee passt in jede Strandtasche.",
    url="https://www.amazon.de/s?k=bestimmungsbuch+strand+k%C3%BCste+nordsee+ostsee&tag=" + TAG),
@@ -16,6 +16,9 @@ PRODUCTS = {
  "kescher": dict(name="Kescher mit Teleskopstiel",
    why="Für Garnelen und kleine Krebse im Priel. Ein feines Netz schont die Tiere.",
    url="https://www.amazon.de/s?k=kescher+teleskop+kinder&tag=" + TAG),
+ "bernsteinkescher": dict(name="Kescher mit Teleskopstiel",
+   why="Holt Tang und Treibgut aus dem flachen Wasser, ohne dass du tief hineinwaten musst.",
+   url="https://www.amazon.de/s?k=kescher+teleskopstiel&tag=" + TAG),
  "forscherset": dict(name="Eimer-Set für Strandforscher",
    why="Eimer, Schaufel und Sieb für Sandburgen und zum kurzen Anschauen von Strandfunden.",
    url="https://www.amazon.de/s?k=strandspielzeug+set+eimer+sieb&tag=" + TAG),

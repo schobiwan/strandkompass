@@ -60,7 +60,7 @@ def build_species(s):
     pill = lambda h, t: f'<a href="{h}">{esc(t)}</a>'
     rows = [(f'Mehr {esc(s["grp"])}', pill(f'{R}arten/{gslug(s["grp"])}/index.html', f'Alle {s["grp"]} ansehen') + "".join(pill(f'{R}arten/{x["k"]}/index.html', x["n"]) for x in sib)),
             ("Nach Aussehen", "".join(pill(f'{R}aussehen/{m["slug"]}/index.html', m["h1"]) for m in looks_for(k))),
-            ("Ausrüstung", (pill(f"{R}ratgeber/fernglas/index.html", "Fernglas für die Küste") if s["grp"] in MOBILE else "") + gear_inline(species_pick(s))),
+            ("Ausrüstung", (pill(f"{R}ratgeber/fernglas/index.html", "Fernglas für die Küste") if s["grp"] in MOBILE else "") + (pill(f"{R}ratgeber/bernstein-finden/index.html", "Bernstein finden") if k == "bernstein" else "") + gear_inline(species_pick(s))),
             ("Erleben", species_tour(s)),
             ("Tieren helfen", "".join(pill(f"{R}helfen/{h}/index.html", t) for h, t in HELP_GUIDES.get(k, []))),
             ("Weiterlesen", ext_link(wiki, 'Wikipedia')),

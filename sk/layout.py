@@ -53,6 +53,7 @@ NAV = [
         ("helfen/index.html", "Tieren helfen", "Robbe, Seevogel oder Wal gefunden? Müll sammeln, nicht stören"),
         ("ausruestung/index.html", "Ausrüstung", "Fernglas, Vogelführer, UV-Lampe und Wattschuhe"),
         ("ratgeber/fernglas/index.html", "Fernglas für die Küste", "8x42 oder 10x42? Vier Gläser im Vergleich"),
+        ("ratgeber/bernstein-finden/index.html", "Bernstein finden", "Wann, wo und womit nach dem Sturm"),
     ]),
 ]
 # Seiten-Schlüssel (active) → Bereich der Navigation
@@ -146,7 +147,7 @@ def footer(R):
             ("arten/quallen/index.html", "Quallen"), ("arten/muscheln/index.html", "Muscheln"), ("arten/strandfunde/index.html", "Strandfunde"),
             ("aussehen/index.html", "Nach Aussehen bestimmen"), ("unterscheiden/index.html", "Doppelgänger unterscheiden"), ("arten/index.html", "Alle Arten im Überblick")]
     ent = [("nordsee/index.html", "Nordsee"), ("ostsee/index.html", "Ostsee"), ("strandjahr/index.html", "Küstenjahr"),
-           ("am-strand/index.html", "Sicher am Strand"), ("helfen/index.html", "Tieren helfen"), ("ausruestung/index.html", "Ausrüstung"), ("ratgeber/fernglas/index.html", "Fernglas für die Küste")]
+           ("am-strand/index.html", "Sicher am Strand"), ("helfen/index.html", "Tieren helfen"), ("ausruestung/index.html", "Ausrüstung"), ("ratgeber/fernglas/index.html", "Fernglas für die Küste"), ("ratgeber/bernstein-finden/index.html", "Bernstein finden")]
     leg = [("ueber/index.html", "Über den Meereskompass"), ("impressum/index.html", "Impressum"), ("datenschutz/index.html", "Datenschutz"), ("bildnachweis/index.html", "Bildnachweis und Lizenzen")]
     li = lambda xs: "".join(f'<li><a href="{R}{h}">{t}</a></li>' for h, t in xs)
     return f'''<footer> {FOOT_SCENE} <div class="fblock"> <div class="wrap"> <div class="ftop"> <div> <a class="flogo" href="{R}index.html"><svg class="logo" aria-hidden="true"><use href="#logo-mark"></use></svg><span>{SITE}</span></a> <p class="ftag">Tiere an Nord- und Ostsee bestimmen, beobachten und ihnen helfen.</p> </div> <div class="fcols"> <nav aria-label="Bestimmen"><p class="fhead">Bestimmen</p><ul>{li(best)}</ul></nav> <nav aria-label="An der Küste"><p class="fhead">An der Küste</p><ul>{li(ent)}</ul></nav> <nav aria-label="Mitmachen und mehr"><p class="fhead">Mitmachen und mehr</p><ul><li><a href="{feedback_href("", "Feedback")}">Feedback und Ideen</a></li><li><a href="https://vogelkompass.de/">Vogelkompass: Vögel bestimmen</a></li><li><a href="https://waldtierkompass.de/">Waldtierkompass: Tiere im Wald</a></li><li><a href="https://gartentierkompass.de/">Gartentierkompass: Tiere im Garten</a></li></ul></nav> </div> </div> <nav class="flegal" aria-label="Rechtliches">{"".join(f'<a href="{R}{h}">{t}</a>' for h, t in leg)}</nav> <p class="fproject">Ein privates Projekt von <a href="{R}ueber/index.html">Nico Schober</a> aus Bremen.</p> <p class="footnote">Fotos: Wikimedia Commons, unter freien Lizenzen. Mit * markierte Links sind Werbelinks. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p> </div> </div> </footer>'''

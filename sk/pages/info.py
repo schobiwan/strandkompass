@@ -26,7 +26,7 @@ def build_gear():
             f'<section class="block" aria-labelledby="h-fern"><div class="wrap"><h2 id="h-fern">Fernglas</h2><p class="intro">Für die Küste passt ein Fernglas mit 8- oder 10-facher Vergrößerung und 42 Millimetern Objektiv. Es ist hell genug für trübes Wetter und ruhig genug, um eine Robbe auf der Sandbank aus mehreren hundert Metern zu erkennen. Wasserdicht sollte es sein, denn Gischt und Regen gehören dazu.</p>'
             f'<p><a class="btn" href="{R}ratgeber/fernglas/index.html">Zum Ratgeber: vier Ferngläser im Vergleich</a></p></div></section>'
             + gsec("bucher", "Bestimmungsbücher", "Für unterwegs, ohne Handy und Netz.", ("vogelbuch", "buch"))
-            + gsec("funde", "Strandfunde suchen", "Die besten Funde liegen nach einem auflandigen Sturm im frischen Tangsaum. Bernstein suchst du am besten in der Dämmerung.", ("uvlampe", "sammelbox"))
+            + gsec("funde", "Strandfunde suchen", f'Die besten Funde liegen nach einem auflandigen Sturm im frischen Tangsaum. Bernstein suchst du am besten in der Dämmerung. Wann und wo, steht im Ratgeber <a href="{R}ratgeber/bernstein-finden/index.html">Bernstein finden</a>.', ("uvlampe", "sammelbox"))
             + gsec("kinder", "Watt, Kinder und Strandtag", "Krebse, Garnelen und Seestachelbeeren kannst du für ein paar Minuten in Meerwasser in einer Becherlupe beobachten. Stelle sie nicht in die Sonne und bringe sie danach genau dorthin zurück, wo du sie gefunden hast.", ("wattschuhe", "becherlupe", "kescher", "forscherset", "strandmuschel"))
             + f'<section class="block adsec"><div class="wrap">{ADNOTE}</div></section>'
             + helfen_teaser(R, None, extra_cls="famonly", hid="h-helfen-fam"))
