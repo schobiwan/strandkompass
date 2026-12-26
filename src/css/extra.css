@@ -25,7 +25,7 @@ body:before{background:var(--hdr-bg)}
 .appnav{background:color-mix(in srgb,var(--hdr-bg) 92%,transparent);color:var(--hdr-fg);border-bottom:1px solid var(--hdr-line);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
 .appnav.scrolled{box-shadow:0 6px 18px color-mix(in srgb,var(--deep) 12%,transparent)}
 .appnav .logo{--logo-accent:var(--rust)}
-.brand{color:var(--hdr-fg)}
+.brand{color:var(--hdr-fg);min-height:44px}
 .appnav :focus-visible{outline-color:var(--rust)}
 @media(min-width:961px){
   .appnav .tabs{gap:26px}
@@ -415,7 +415,6 @@ section.block .prose h2:first-child{margin-top:0}
 .tab[aria-expanded=true]:after{transform:scaleX(1);opacity:.35}
 .tab[aria-current=true][aria-expanded=true]:after{opacity:1}
 .mpanel{position:absolute;top:calc(100% - 6px);left:-14px;z-index:30;width:360px;padding:12px;border-radius:14px;background:var(--surface);color:var(--fg);box-shadow:0 18px 48px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08)}
-.mpanel:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 .mpanel .mintro{margin:2px 10px 8px;font-size:.8rem;font-weight:700;color:var(--muted)}
 .mpanel ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .mpanel a{display:grid;gap:1px;padding:9px 10px;border-radius:10px;color:var(--fg);text-decoration:none}
@@ -425,6 +424,12 @@ section.block .prose h2:first-child{margin-top:0}
 .mpanel a:hover b{color:var(--rust-text)}
 .mpanel a[aria-current=page]{background:color-mix(in srgb,var(--sky-top) 60%,var(--surface))}
 .mpanel :focus-visible{outline-color:var(--rust)}
+/* Am Computer: Menüs, die höher als das Fenster sind, scrollen; die Brücke zwischen Reiter und Menü liegt am Reiter, sonst würde sie mit abgeschnitten */
+@media(min-width:961px){
+  .mpanel{max-height:calc(100vh - 5.5rem);max-height:calc(100dvh - 5.5rem);overflow-y:auto;overscroll-behavior:contain}
+  .has-menu:has(>.mpanel:not([hidden]))::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+  .has-menu:last-child .mpanel{left:auto;right:-14px}
+}
 .mbackdrop{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.35)}
 .grpjump{margin:0 0 8px}
 .grp-h{scroll-margin-top:calc(var(--nav-h) + 16px)}
@@ -435,7 +440,6 @@ section.block .prose h2:first-child{margin-top:0}
   .tab[aria-current=true]{color:var(--heading);background:color-mix(in srgb,var(--moss) 18%,var(--surface))!important}
   .tab[aria-expanded=true]{color:var(--heading);background:color-mix(in srgb,var(--moss) 12%,var(--surface))!important}
   .mpanel{position:fixed;top:auto;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100vh - 140px);overflow:auto;animation:sheet .22s ease both}
-  .mpanel:before{display:none}
 }
 @keyframes sheet{from{transform:translateY(16px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.mpanel{animation:none}}
@@ -741,3 +745,9 @@ footer a.flogo:hover{color:var(--sea-ink);text-decoration-line:none}
  table.cmp td{padding:4px 0;border:0;overflow-wrap:anywhere}
  table.cmp td:before{content:attr(data-label);display:block;font-size:.76rem;font-weight:700;color:var(--muted)}
 }
+
+/* Schmale Handys: lange Namen trennen, sonst scrollt die Seite seitlich */
+.pager a{min-width:0}
+.pager b{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:24em){h1,h2{overflow-wrap:break-word;hyphens:auto}}
+.pname,.cmp td{min-width:0;overflow-wrap:anywhere;hyphens:auto}
