@@ -129,6 +129,7 @@ Sprache: Deutsch. Angaben zu Vorkommen und Jahreszeiten sind grobe Richtwerte f�
 - [Ausr체stung]({u('ausruestung/')}): Fernglas, Bestimmungsb체cher, UV-Lampe, Wattschuhe
 - [Fernglas f체r die K체ste]({u('ratgeber/fernglas/')}): 8x42 oder 10x42, vier Gl채ser im Vergleich
 - [Bernstein finden]({u('ratgeber/bernstein-finden/')}): wann, wo und womit, mit Phosphor-Warnung
+- [Winterfunde im Sp체lsaum]({u('ratgeber/winterfunde/')}): Maskenkrebs, Kammstern, Herzigel, Laichballen der Wellhornschnecke
 
 ## Nach Aussehen
 {looks}

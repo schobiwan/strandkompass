@@ -11,6 +11,7 @@ from .looks import looks_for
 # Zusätzliche Vergleichsseiten und Küstenlinks für einzelne Arten
 EXTRA_PAIRS = {"grosser-tuemmler": ["weissschnauzendelfin-oder-grosser-tuemmler"], "ohrenqualle": ["ohrenqualle-oder-feuerqualle"], "feuerqualle": ["ohrenqualle-oder-feuerqualle"]}
 SEA_LINKS = {"grosser-tuemmler"}
+WINTER_FINDS = {"herzigel", "wellhornschnecke"}   # auch auf /ratgeber/winterfunde/
 HELP_GUIDES = {"kegelrobbe": [("kegelrobben-helgoland", "Kegelrobben-Babys auf Helgoland")]}   # Anleitung unter „Mehr erfahren“
 
 def build_arten_index():
@@ -60,6 +61,7 @@ def build_species(s):
     pill = lambda h, t: f'<a href="{h}">{esc(t)}</a>'
     rows = [(f'Mehr {esc(s["grp"])}', pill(f'{R}arten/{gslug(s["grp"])}/index.html', f'Alle {s["grp"]} ansehen') + "".join(pill(f'{R}arten/{x["k"]}/index.html', x["n"]) for x in sib)),
             ("Nach Aussehen", "".join(pill(f'{R}aussehen/{m["slug"]}/index.html', m["h1"]) for m in looks_for(k))),
+            ("Ratgeber", pill(f"{R}ratgeber/winterfunde/index.html", "Winterfunde im Spülsaum") if k in WINTER_FINDS else ""),
             ("Ausrüstung", (pill(f"{R}ratgeber/fernglas/index.html", "Fernglas für die Küste") if s["grp"] in MOBILE else "") + (pill(f"{R}ratgeber/bernstein-finden/index.html", "Bernstein finden") if k == "bernstein" else "") + gear_inline(species_pick(s))),
             ("Erleben", species_tour(s)),
             ("Tieren helfen", "".join(pill(f"{R}helfen/{h}/index.html", t) for h, t in HELP_GUIDES.get(k, []))),
